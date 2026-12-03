@@ -20,7 +20,8 @@
 - 「データ」の書き出し・読み込み（JSON）を追加。claude.ai のページのデータを移すのにも使う。
 - Firestore のオフライン保存をオンにした（電波が弱い店内でも見られる）。
 - claude.ai のページ（Artifact）は v5 のまま。ログインと共有は GitHub Pages の版で使う。
-- 準備の手順：`docs/SETUP-FIREBASE.md`。Firebase の設定値がまだ入っていないので、今はログインなしのモードで動く。
+- 準備の手順：`docs/SETUP-FIREBASE.md`。
+- Firebase プロジェクト `kurashi-kanri1203` を作成し、Web アプリの設定値を `firebase-config.js` に入れた（2026-12-03）。アナリティクスは使わないので measurementId は入れていない。
 
 ### v5（2026-12-03）
 - 自動でリストに入るタイミングを「買い物に行く間隔＋余裕を見る日数」に変更。初期値は7日＋7日で、なくなる14日前。
