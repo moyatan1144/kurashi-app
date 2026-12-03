@@ -22,6 +22,7 @@
 - claude.ai のページ（Artifact）は v5 のまま。ログインと共有は GitHub Pages の版で使う。
 - 準備の手順：`docs/SETUP-FIREBASE.md`。
 - Firebase プロジェクト `kurashi-kanri1203` を作成し、Web アプリの設定値を `firebase-config.js` に入れた（2026-12-03）。アナリティクスは使わないので measurementId は入れていない。
+- Google ログイン有効化・承認済みドメイン（moyatan1144.github.io）追加・Firestore（東京）作成・ルール公開・GitHub Pages 有効化をユーザーが実施。https://moyatan1144.github.io/kurashi-app/ でログインできることを確認（2026-12-03）。ログインなしでのデータの読み取りが拒否されることも確認。
 
 ### v5（2026-12-03）
 - 自動でリストに入るタイミングを「買い物に行く間隔＋余裕を見る日数」に変更。初期値は7日＋7日で、なくなる14日前。
