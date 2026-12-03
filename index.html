@@ -125,6 +125,16 @@ legend{font-weight:600;padding:0 6px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:12px;font-size:14px;z-index:20;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px)}
 .toast button{border:0;background:var(--bg);color:var(--ink);border-radius:8px;font:600 14px "Noto Sans JP",sans-serif;padding:8px 12px;cursor:pointer;white-space:nowrap}
 .toast:not(:has(button)){padding:10px 16px}
+body.gated nav,body.gated main,body.gated .gear{display:none!important}
+#gate{padding-block:24px 60px}
+.gcard{max-width:460px;border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:14px;background:var(--surf)}
+.gcard h2{font-size:24px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;font-size:16px}
+.gbtn svg{width:20px;height:20px}
+.mem{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.mem img,.mem i{width:32px;height:32px;border-radius:50%;flex:none;background:var(--gt);display:grid;place-items:center;font-style:normal;font-weight:600;color:var(--g)}
+.inv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.inv input{font-size:14px}
 header.wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .gear{flex:none;margin-top:4px}
 .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -149,6 +159,7 @@ header.wrap{display:flex;justify-content:space-between;align-items:flex-start;ga
   <div><h1>うちの日用品帳</h1><p>日用品の残りと、買い物リストをひとつに。</p></div>
   <button class="btn s gear" id="t-manage" aria-label="管理">⚙ 管理</button>
 </header>
+<section id="gate" class="wrap" hidden><div class="gcard" id="gateBody"></div></section>
 <nav><div class="wrap" role="tablist">
   <button role="tab" id="t-goods" aria-selected="true">日用品<span class="n" id="nGoods" hidden></span></button>
   <button role="tab" id="t-list" aria-selected="false">買い物リスト<span class="n" id="nList" hidden></span></button>
@@ -204,6 +215,14 @@ header.wrap{display:flex;justify-content:space-between;align-items:flex-start;ga
   </section>
   <section id="v-manage" hidden>
     <div class="row sb"><h2>管理</h2><button class="btn s" id="mBack">← 戻る</button></div>
+    <div class="mg" id="shareBox" hidden>
+      <h3>家族と共有</h3>
+      <p class="hint" id="hhName"></p>
+      <div id="members" style="margin-top:6px"></div>
+      <p class="hint" style="margin-top:12px">このリンクを家族に送ると、同じおうちのデータを一緒に使えます（Googleアカウントでログインが必要です）。</p>
+      <div class="inv" style="margin-top:6px"><input id="invUrl" readonly aria-label="招待リンク"><button class="btn s p" id="invShare">送る</button></div>
+      <div class="row" style="margin-top:8px"><button class="btn s" id="invCopy">リンクをコピー</button><button class="btn s" id="invReset">リンクを作り直す</button><button class="btn s x" id="logout">ログアウト</button></div>
+    </div>
     <div class="mg">
       <h3>買い物のペース</h3>
       <div class="pace">
@@ -217,6 +236,8 @@ header.wrap{display:flex;justify-content:space-between;align-items:flex-start;ga
     <div class="mg"><h3>場所</h3><div id="mPlaces"></div></div>
     <div class="mg"><h3>お店</h3><div id="mStores"></div>
       <form class="row" id="storeForm" style="margin-top:8px" autocomplete="off"><input class="grow" id="sName" placeholder="お店を追加" aria-label="お店の名前"><button class="btn s p">追加</button></form></div>
+    <div class="mg"><h3>データ</h3><p class="hint">別の端末や、以前の claude.ai のページからデータを移すときに使います。</p>
+      <div class="row" style="margin-top:8px"><button class="btn s" id="expBtn">書き出す（JSON）</button><label class="btn s" style="display:inline-flex;align-items:center;color:var(--ink)">読み込む<input type="file" id="impFile" accept=".json,application/json" hidden></label></div></div>
     <div class="mg"><h3>ワンタップ候補</h3><p class="hint">買い物リストの入力欄の下に並ぶ候補です。✕で外せます。</p><div class="pres" id="mQuick" style="margin-top:8px"></div>
       <div id="mHidden"></div></div>
   </section>
@@ -293,6 +314,7 @@ header.wrap{display:flex;justify-content:space-between;align-items:flex-start;ga
   <div class="row sb"><span></span><button type="button" class="btn" id="pClose">閉じる</button></div>
 </form></dialog>
 
+<script src="firebase-config.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -499,7 +521,7 @@ function renderList(){
   const keys=[...g.keys()].sort((a,b)=>(!a)-(!b)||((order.indexOf(a)+1||99)-(order.indexOf(b)+1||99)));
   $('list').innerHTML=keys.map(k=>{const arr=g.get(k);return `<div class="grp"><h3>${k?esc(k):'お店未定'}<small>${arr.filter(e=>!e.done).length}点</small></h3>${arr.map(liHtml).join('')}</div>`}).join('');
 }
-function renderMisc(){$('mode').textContent=db?(readOnly?'閲覧のみ：変更は保存されません。':'データはこのページに保存され、共有した家族とも同じ内容が見られます。'):'この表示ではデータはこのブラウザの中だけに保存されます。'}
+function renderMisc(){if(cloud){$('mode').textContent=readOnly?'閲覧のみ：変更は保存されません。':`おうち「${cloud.name}」のデータです。家族と共有されています。`;return}$('mode').textContent=db?(readOnly?'閲覧のみ：変更は保存されません。':'データはこのページに保存され、共有した家族とも同じ内容が見られます。'):'この表示ではデータはこのブラウザの中だけに保存されます。'}
 
 /* ---------- list actions ---------- */
 function toList(id){const it=S.items.get(id);if(!it||onList(id))return;put('list',uid(),{name:it.name,itemId:id,v:null,qty:1,store:null,done:false,at:Date.now()});toast(it.name+' をリストに追加しました')}
@@ -713,15 +735,108 @@ function seed(){const t=today(),ago=n=>iso(new Date(+t-n*DAY));const P=(v,n,a)=>
   mk({name:'歯みがき粉',cat:'洗面所',unit:'本',days:40,lead:7,variants:[{id:'a',name:'通常',amount:1}],stock:[],cur:{v:'a',amount:1,at:ago(33),log:null}});
   toast('例を入れました。不要なものは「編集」から削除できます')}
 
+/* ---------- export / import ---------- */
+function dump(){const o={app:'kurashi',v:5,at:new Date().toISOString()};for(const k in S)o[k]=Object.fromEntries(S[k]);return o}
+$('expBtn').onclick=()=>{const blob=new Blob([JSON.stringify(dump(),null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kurashi-'+iso(today())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('impFile').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(e){return toast('読み込めないファイルです')}
+  if(!o||!o.items)return toast('このアプリのデータではありません');let n=0;
+  for(const k of Object.keys(S)){const m=o[k]||{};for(const [id,v] of Object.entries(m)){if(v&&typeof v==='object'){await put(k,id,k==='items'?norm(v):v);n++}}}
+  toast(n+'件を読み込みました')};
+
+/* ---------- cloud (Firebase): login and family sharing ---------- */
+let cloud=null;
+const gate=html=>{document.body.classList.add('gated');$('gate').hidden=false;$('gateBody').innerHTML=html};
+const ungate=()=>{document.body.classList.remove('gated');$('gate').hidden=true};
+const token=()=>{const a=new Uint8Array(15);crypto.getRandomValues(a);return [...a].map(b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
+const GLOGO='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+async function cloudBoot(){
+  gate('<h2>読み込み中…</h2>');
+  const V='10.12.2',B=`https://www.gstatic.com/firebasejs/${V}/`;
+  let A,AU,F;
+  try{[A,AU,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')])}catch(e){gate('<h2>読み込めませんでした</h2><p>通信状況を確認して、ページを開き直してください。</p>');return}
+  const app=A.initializeApp(window.FIREBASE_CONFIG);
+  const auth=AU.getAuth(app);
+  let fs;try{fs=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){fs=F.getFirestore(app)}
+  const params=new URLSearchParams(location.search);const invite=params.get('invite');
+  const clearInvite=()=>{params.delete('invite');history.replaceState(null,'',location.pathname+(params.toString()?'?'+params:'')+location.hash)};
+  const signin=async()=>{const p=new AU.GoogleAuthProvider();try{await AU.signInWithPopup(auth,p)}catch(e){if(e&&e.code==='auth/popup-blocked')AU.signInWithRedirect(auth,p);else if(e&&e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')toast('ログインできませんでした（'+(e.code||'error')+'）')}};
+  const profile=u=>({name:u.displayName||'',photo:u.photoURL||'',at:Date.now()});
+  async function enter(hid,user){
+    const hs=await F.getDoc(F.doc(fs,'households',hid));if(!hs.exists())return chooser(user);
+    const h=hs.data();cloud={hid,name:h.name||'うち',invite:h.invite,owner:h.owner,uid:user.uid,F,fs,auth,AU};
+    F.setDoc(F.doc(fs,'households',hid,'members',user.uid),profile(user)).catch(()=>{});
+    const ref=(c,id)=>F.doc(fs,'households',hid,c,id);
+    attach({collection:c=>({doc:id=>({set:o=>F.setDoc(ref(c,id),o),delete:()=>F.deleteDoc(ref(c,id))}),
+      onSnapshot:(next,err)=>F.onSnapshot(F.collection(fs,'households',hid,c),{includeMetadataChanges:true},s=>next({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()})),metadata:{fromCache:s.metadata.fromCache}}),e=>err&&err({code:e.code==='permission-denied'?'revoked':'unavailable'}))})});
+    F.onSnapshot(F.doc(fs,'households',hid),s=>{if(s.exists()){const d=s.data();cloud.name=d.name||'うち';cloud.invite=d.invite;renderShare()}});
+    F.onSnapshot(F.collection(fs,'households',hid,'members'),s=>{cloud.members=s.docs.map(d=>({id:d.id,...d.data()}));renderShare()});
+    ungate();renderMisc();renderShare();
+  }
+  async function create(user){
+    const name=($('hhIn')?.value||'').trim()||'うち';const local=dump();const hadLocal=Object.keys(local.items).length+Object.keys(local.list).length>0;
+    const ref=F.doc(F.collection(fs,'households'));const tk=token();
+    await F.setDoc(ref,{name,owner:user.uid,members:[user.uid],invite:tk,createdAt:Date.now()});
+    await F.setDoc(F.doc(fs,'invites',tk),{hid:ref.id,name});
+    await F.setDoc(F.doc(fs,'users',user.uid),{hid:ref.id});
+    if(hadLocal){const b=F.writeBatch(fs);let n=0;for(const k of Object.keys(S))for(const [id,v] of Object.entries(local[k]||{})){if(n<450){b.set(F.doc(fs,'households',ref.id,k,id),JSON.parse(JSON.stringify(v)));n++}}await b.commit()}
+    enter(ref.id,user);
+  }
+  async function join(tk,user){
+    gate('<h2>参加しています…</h2>');
+    try{const iv=await F.getDoc(F.doc(fs,'invites',tk));if(!iv.exists())throw 0;const {hid}=iv.data();
+      await F.updateDoc(F.doc(fs,'households',hid),{members:F.arrayUnion(user.uid),lastJoin:tk});
+      await F.setDoc(F.doc(fs,'users',user.uid),{hid});clearInvite();enter(hid,user)}
+    catch(e){clearInvite();gate('<h2>参加できませんでした</h2><p>招待リンクが古いか、まちがっています。新しいリンクをもらってください。</p><button class="btn" id="gBack">戻る</button>');$('gBack').onclick=()=>chooser(user)}
+  }
+  function chooser(user){
+    gate(`<h2>おうちを作りましょう</h2><p>はじめての方は、ここで「おうち」を作ります。家族は、あとで送る招待リンクから参加できます。</p><label>おうちの名前<input id="hhIn" placeholder="例：林家" value=""></label><button class="btn p gbtn" id="gCreate">おうちを作ってはじめる</button><p class="hint">家族から招待リンクをもらっている場合は、そのリンクを開いてください。</p><button class="btn s" id="gOut">別のアカウントでログイン</button>`);
+    $('gCreate').onclick=async()=>{$('gCreate').disabled=true;try{await create(user)}catch(e){$('gCreate').disabled=false;toast('作れませんでした（'+(e.code||'error')+'）')}};
+    $('gOut').onclick=()=>AU.signOut(auth);
+  }
+  async function confirmJoin(tk,user){
+    let name='';try{const iv=await F.getDoc(F.doc(fs,'invites',tk));if(iv.exists())name=iv.data().name}catch(e){}
+    if(!name)return join(tk,user);
+    gate(`<h2>「${esc(name)}」に参加しますか？</h2><p>参加すると、このおうちの日用品と買い物リストを一緒に使えます。</p><button class="btn p gbtn" id="gJoin">参加する</button><button class="btn s" id="gNo">参加しない</button>`);
+    $('gJoin').onclick=()=>join(tk,user);$('gNo').onclick=()=>{clearInvite();route(user)};
+  }
+  async function route(user){
+    let hid=null;try{const u=await F.getDoc(F.doc(fs,'users',user.uid));hid=u.exists()?u.data().hid:null}catch(e){}
+    if(invite&&new URLSearchParams(location.search).get('invite')){
+      if(hid){const iv=await F.getDoc(F.doc(fs,'invites',invite)).catch(()=>null);if(iv&&iv.exists()&&iv.data().hid===hid){clearInvite();return enter(hid,user)}}
+      return confirmJoin(invite,user)}
+    if(hid)return enter(hid,user);
+    chooser(user);
+  }
+  AU.onAuthStateChanged(auth,user=>{
+    if(!user){if(cloud)location.reload();
+      gate(`<h2>うちの日用品帳</h2><p>${invite?'家族から招待されています。ログインすると参加できます。':'日用品の残りと買い物リストを、家族と一緒に管理できます。'}</p><button class="btn gbtn" id="gIn">${GLOGO}Googleでログイン</button><p class="hint">LINEなどのアプリ内ブラウザではログインできないことがあります。そのときは Safari や Chrome で開いてください。</p>`);
+      $('gIn').onclick=signin;return}
+    if(!cloud)route(user);
+  });
+}
+function renderShare(){if(!cloud)return;$('shareBox').hidden=false;$('hhName').textContent=`おうち「${cloud.name}」`;
+  const url=location.origin+location.pathname+'?invite='+encodeURIComponent(cloud.invite||'');$('invUrl').value=url;
+  $('members').innerHTML=(cloud.members||[]).map(m=>`<div class="mem">${/^https:\/\//.test(m.photo||'')?`<img src="${esc(m.photo)}" alt="" referrerpolicy="no-referrer">`:`<i>${esc((m.name||'?').slice(0,1))}</i>`}<span>${esc(m.name||'名前なし')}${m.id===cloud.uid?'（あなた）':''}${m.id===cloud.owner?' <small class="hint">作った人</small>':''}</span></div>`).join('')}
+$('invCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('invUrl').value);toast('リンクをコピーしました')}catch(e){$('invUrl').select();toast('リンクを選択しました。コピーしてください')}};
+$('invShare').onclick=async()=>{const url=$('invUrl').value;if(navigator.share){try{await navigator.share({title:'うちの日用品帳',text:`「${cloud?.name||'うち'}」の日用品帳に招待します`,url})}catch(e){}}else $('invCopy').click()};
+$('invReset').onclick=async()=>{if(!cloud)return;const b=$('invReset');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='古いリンクを無効にして作り直す';setTimeout(()=>{b.dataset.sure='';b.textContent='リンクを作り直す'},3000);return}
+  b.dataset.sure='';b.textContent='リンクを作り直す';const {F,fs}=cloud;const tk=token(),old=cloud.invite;
+  try{await F.setDoc(F.doc(fs,'invites',tk),{hid:cloud.hid,name:cloud.name});await F.updateDoc(F.doc(fs,'households',cloud.hid),{invite:tk});if(old)F.deleteDoc(F.doc(fs,'invites',old)).catch(()=>{});toast('新しい招待リンクにしました')}catch(e){toast('作り直せませんでした')}};
+$('logout').onclick=()=>{if(cloud)cloud.AU.signOut(cloud.auth)};
+
 /* ---------- boot ---------- */
 fromHash();loadLocal();renderManage();buildCalc();render();
-(async()=>{
-  const c=window.claude&&await window.claude.use('db').catch(()=>null);
-  if(!c){ready=true;renderMisc();queueAuto();return}
+function attach(c){
   db=c;for(const k in S)S[k]=new Map();render();
   let first=0;const timer=setTimeout(()=>{if(first<NCOL)$('mode').textContent='データにまだ接続できません。通信状況を確認してください。'},10000);
   for(const col of Object.keys(S)){let got=false;db.collection(col).onSnapshot(snap=>{const m=new Map();snap.docs.forEach(d=>m.set(d.id,col==='items'?norm(d.data()):d.data()));S[col]=m;
     if(!got&&!snap.metadata.fromCache){got=true;if(++first===NCOL){clearTimeout(timer);ready=true;queueAuto()}}render()},()=>{clearTimeout(timer);$('mode').textContent='データを読み込めませんでした。'})}
+}
+(async()=>{
+  if(!window.claude&&window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey)return cloudBoot();
+  const c=window.claude&&await window.claude.use('db').catch(()=>null);
+  if(!c){ready=true;renderMisc();queueAuto();return}
+  attach(c);
   try{const u=await window.claude.use('user');const w=u&&await u.can('data.write');if(w===false){readOnly=true;renderMisc()}}catch(e){}
 })();
 let dayKey=iso(today());setInterval(()=>{const k=iso(today());if(k!==dayKey){dayKey=k;render();queueAuto()}},60000);

@@ -1,0 +1,44 @@
+rules_version = '2';
+// うちの日用品帳 の Firestore セキュリティルール
+// - 自分の users/{uid} だけ読み書きできる
+// - おうち（households/{hid}）とその中のデータは、メンバーだけが読み書きできる
+// - 招待リンクのトークン（invites/{token}）を知っている人だけが、そのおうちに自分を追加できる
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function household(hid) { return get(/databases/$(database)/documents/households/$(hid)).data; }
+    function isMember(hid) { return signedIn() && request.auth.uid in household(hid).members; }
+
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /invites/{token} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if isMember(request.resource.data.hid);
+      allow delete: if isMember(resource.data.hid);
+    }
+
+    match /households/{hid} {
+      allow create: if signedIn()
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.members == [request.auth.uid];
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      // メンバーは更新できる。メンバーでない人は、正しい招待トークンを添えて自分を追加することだけできる
+      allow update: if signedIn() && (
+        request.auth.uid in resource.data.members
+        || (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'lastJoin'])
+          && request.resource.data.lastJoin == resource.data.invite
+          && request.resource.data.members.toSet() == resource.data.members.toSet().union([request.auth.uid].toSet())
+        )
+      );
+      allow delete: if signedIn() && request.auth.uid == resource.data.owner;
+
+      match /{col}/{docId} {
+        allow read, write: if isMember(hid);
+      }
+    }
+  }
+}
