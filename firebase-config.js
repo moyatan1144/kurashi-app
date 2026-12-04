@@ -14,7 +14,7 @@ self.FIREBASE_CONFIG = {
 // 通知と AI の設定（docs/SETUP-NOTIFY-AI.md の手順で取得した値を入れます）。
 self.KURASHI = {
   // Cloud Messaging の「ウェブプッシュ証明書」の鍵ペア（公開鍵）。null のあいだは通知をオンにできません。
-  vapidKey: null,
+  vapidKey: "BFIlDj1Az2Dq9gpolrP2vq7EUnlsmnlkGdT7TaO6yfMIeeCULlc9D3UT8TD1v-NP2HajC-rGHb1W8Ybdo5irJBY",
   // reCAPTCHA v3 のサイトキー（App Check 用）。null のあいだは AI の提案が使えないことがあります。
   recaptchaSiteKey: null,
   // 使う AI のモデル。上から順に試します。

@@ -23,6 +23,7 @@
 - Firebase SDK を 10.12.2 → 13.4.0 に更新。App Check（reCAPTCHA v3）に対応。
 - 準備の手順：`docs/SETUP-NOTIFY-AI.md`（ウェブプッシュの鍵、サービスアカウントの GitHub シークレット、AI Logic、reCAPTCHA と App Check）。鍵が入るまでは、通知と AI は「準備がまだ」と表示する。
 - テスト：通知の送信と AI の呼び出しは、Firebase を模した環境でだけ確認（本物での確認は準備のあと）。
+- ウェブプッシュの鍵（VAPID 公開鍵）を `firebase-config.js` に入れた（2026-12-04）。
 
 ### v7（2026-12-04）
 - 日用品の登録の「今あるもの」を変更：
