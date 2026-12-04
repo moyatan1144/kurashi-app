@@ -1,0 +1,29 @@
+name: 買い物の通知
+
+on:
+  schedule:
+    - cron: '17 * * * *'   # 毎時17分（UTC）。日本時間の時刻はスクリプト側で判定する
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '時刻に関係なく、通知をオンにしている全員に今すぐ送る（テスト用）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock firebase-admin@13
+      - run: node scripts/notify.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FORCE: ${{ inputs.force && '1' || '0' }}

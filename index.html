@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f7a4d"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="日用品帳"><style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>うちの日用品帳</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -163,6 +163,24 @@ details.place[open]>details.subd:first-of-type{border-top:0}
 .psub{display:block;width:100%;font-size:12px;color:var(--mute);margin-top:4px}
 .crow.k{grid-template-columns:2.2em repeat(3,minmax(0,1fr))}
 .crow.k .res small{font-weight:400}
+.inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18);max-width:560px;margin:0 auto}
+.inst>div{flex:1}.inst p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.aibox{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:4px}
+#aiMood button,#nfDays button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 12px;font:600 14px "Noto Sans JP",sans-serif;cursor:pointer;min-height:38px;flex:none}
+#aiMood button[aria-pressed=true],#nfDays button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:light-dark(#fff,#0d1a12)}
+.rcp{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;display:grid;gap:8px}
+.rcp h3{font-size:18px}
+.rcp details summary{cursor:pointer;color:var(--g);font-weight:600;font-size:14px}
+.rcp ol{margin:6px 0 0;padding-left:1.4em;font-size:15px}
+.kc{display:flex;align-items:baseline;gap:8px}.kc b{font:700 20px "Zen Maru Gothic",sans-serif}.kc small{color:var(--mute);font-size:13px}
+.pfc{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--surf)}
+.pfc i{display:block;height:100%}
+.P{background:var(--g)}.F{background:var(--a)}.C{background:color-mix(in srgb,var(--ink) 35%,transparent)}
+.pfcl{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--mute)}
+.pfcl b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.meals{margin-top:16px;background:var(--surf);border-radius:16px;padding:16px;display:grid;gap:8px}
+.mtot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mtot small{display:block;font-size:13px;color:var(--mute)}.mtot b{font:700 24px "Zen Maru Gothic",sans-serif;font-variant-numeric:tabular-nums}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .chips button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 14px;font:600 14px "Noto Sans JP",sans-serif;cursor:pointer;min-height:38px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -191,10 +209,12 @@ details.place[open]>details.subd:first-of-type{border-top:0}
   <button class="btn s gear" id="t-manage" aria-label="管理">⚙ 管理</button>
 </header>
 <section id="gate" class="wrap" hidden><div class="gcard" id="gateBody"></div></section>
+<div class="inst" id="install" hidden><div><b>ホーム画面に追加しませんか？</b><p id="instTxt"></p></div><button class="btn s p" id="instGo" hidden>追加</button><button class="btn t" id="instNo" aria-label="閉じる">✕</button></div>
 <nav><div class="wrap" role="tablist">
   <button role="tab" id="t-goods" aria-selected="true">日用品<span class="n" id="nGoods" hidden></span></button>
-  <button role="tab" id="t-list" aria-selected="false">買い物リスト<span class="n" id="nList" hidden></span></button>
-  <button role="tab" id="t-calc" aria-selected="false">単価くらべ</button>
+  <button role="tab" id="t-food" aria-selected="false">食材<span class="n" id="nFood" hidden></span></button>
+  <button role="tab" id="t-list" aria-selected="false">買い物<span class="n" id="nList" hidden></span></button>
+  <button role="tab" id="t-calc" aria-selected="false">単価</button>
 </div></nav>
 
 <main class="wrap">
@@ -206,6 +226,23 @@ details.place[open]>details.subd:first-of-type{border-top:0}
     </div>
     <input type="search" id="q" placeholder="名前で探す" aria-label="探す" style="margin-top:12px">
     <div id="goods"></div>
+  </section>
+
+  <section id="v-food" hidden>
+    <div class="strip" id="fstrip"></div>
+    <div class="aibox" id="aiBox">
+      <h2>今あるもので作れる料理</h2>
+      <p class="hint">食材と調味料のストックから、AIが家庭料理を3つ提案します。カロリーとPFCは1人分の目安です。</p>
+      <div class="chips" id="aiMood" style="margin-top:10px"></div>
+      <button class="btn p gbtn" id="aiGo" style="margin-top:10px">料理を提案してもらう</button>
+      <div id="aiOut"></div>
+    </div>
+    <div class="meals" id="meals"></div>
+    <div class="row sb" style="margin-top:20px">
+      <h2>食材のストック</h2>
+      <button class="btn p" id="addFood">＋ 食材を登録</button>
+    </div>
+    <div id="foods"></div>
   </section>
 
   <section id="v-list" hidden>
@@ -253,6 +290,20 @@ details.place[open]>details.subd:first-of-type{border-top:0}
       <p class="hint" style="margin-top:12px">このリンクを家族に送ると、同じおうちのデータを一緒に使えます（Googleアカウントでログインが必要です）。</p>
       <div class="inv" style="margin-top:6px"><input id="invUrl" readonly aria-label="招待リンク"><button class="btn s p" id="invShare">送る</button></div>
       <div class="row" style="margin-top:8px"><button class="btn s" id="invCopy">リンクをコピー</button><button class="btn s" id="invReset">リンクを作り直す</button><button class="btn s x" id="logout">ログアウト</button></div>
+    </div>
+    <div class="mg" id="notifyBox" hidden>
+      <h3>通知（あなたの設定）</h3>
+      <p class="hint" id="nfState"></p>
+      <button class="btn p" id="nfOn" style="margin-top:8px">この端末で通知を受け取る</button>
+      <div id="nfSet" style="display:grid;gap:10px;margin-top:10px">
+        <div><label>通知する曜日</label><div class="lvl" id="nfDays" style="margin-top:4px"></div></div>
+        <div class="two">
+          <label>間隔<select id="nfEvery"><option value="1">毎週</option><option value="2">2週ごと</option><option value="4">4週ごと</option></select></label>
+          <label>時刻<select id="nfTime"></select></label>
+        </div>
+        <p class="hint" id="nfRes"></p>
+        <div class="row"><button class="btn s" id="nfTest">テスト表示</button><button class="btn s x" id="nfOff">この端末の通知をやめる</button></div>
+      </div>
     </div>
     <div class="mg">
       <h3>買い物のペース</h3>
@@ -371,7 +422,7 @@ function toast(t,act){let e=document.querySelector('.toast');if(!e){e=document.c
   e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,act?8000:2600)}
 
 /* ---------- storage ---------- */
-const S={items:new Map(),stores:new Map(),list:new Map(),settings:new Map()};
+const S={items:new Map(),stores:new Map(),list:new Map(),settings:new Map(),meals:new Map(),notify:new Map()};
 const NCOL=Object.keys(S).length;
 const SETD={interval:7,buffer:7,people:2,custom:[],hidden:[]};
 const SET=()=>({...SETD,...(S.settings.get('main')||{})});
@@ -388,7 +439,8 @@ function fail(e){if(e&&e.code==='invalid_argument'){readOnly=true;toast('閲覧�
 /* normalize (also upgrades earlier versions' records) */
 function norm(r){
   r=r||{};
-  const base={name:r.name||'',cat:r.cat||'',sub:r.sub||'',unit:r.unit||'個',days:+r.days||0,usage:r.usage||null,lead:r.lead??5,store:r.store||null,skipKey:r.skipKey??null,at:r.at||0};
+  const area=r.area||((r.sub==='調味料'||r.sub==='食材'||r.cat==='食材')?'food':'goods');
+  const base={area,name:r.name||'',cat:area==='food'?'':(r.cat||''),sub:area==='food'?(['調味料','野菜','肉・魚','主食・卵・乳製品','その他の食材'].includes(r.sub)?r.sub:(r.name==='米'?'主食・卵・乳製品':'その他の食材')):(r.sub||''),unit:r.unit||'個',days:+r.days||0,usage:r.usage||null,lead:r.lead??5,store:r.store||null,skipKey:r.skipKey??null,at:r.at||0};
   if(Array.isArray(r.variants))return {...base,variants:r.variants.map(v=>({id:v.id,name:v.name,amount:+v.amount||1})),stock:r.stock||[],cur:r.cur||null,log:r.log||[]};
   const stock=Array.from({length:Math.max(0,+r.stock||0)},(_,i)=>({id:'m'+i,v:'v1',amount:1,at:null}));
   const log=(r.opens||[]).map((d,i)=>({id:'o'+i,type:'open',at:+parse(d),date:d,legacy:true,amount:1}));
@@ -409,7 +461,7 @@ function calc(it){
   const t=today(),per=it.days;
   let cur=0;if(it.cur){cur=Math.max(0,Math.round(it.cur.amount*per-(t-parse(it.cur.at))/DAY))}
   const sDays=Math.round(it.stock.reduce((a,p)=>a+(+p.amount||0),0)*per);
-  const left=cur+sDays,lead=TH(),toBuy=left-lead;
+  const left=cur+sDays,lead=it.area==='food'?(+SET().interval||7):TH(),toBuy=left-lead;
   const st=left<=0?'out':toBuy<=0?'now':toBuy<=(+SET().interval||7)?'soon':'ok';
   return {left,cur,sDays,lead,toBuy,st,buyDate:new Date(+t+Math.max(0,toBuy)*DAY),outDate:new Date(+t+left*DAY),avg:rateFromLog(it)};
 }
@@ -479,7 +531,7 @@ function undo(id,logId,silent){
 }
 
 /* ---------- tabs ---------- */
-const tabs=['goods','list','calc','manage'];
+const tabs=['goods','food','list','calc','manage'];
 function show(v){tabs.forEach(t=>{$('t-'+t).setAttribute('aria-selected',t===v);$('v-'+t).hidden=t!==v});if(v==='manage')renderManage();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
 tabs.forEach(t=>$('t-'+t).onclick=()=>show(t));
 const fromHash=()=>{const h=location.hash.slice(1);show(tabs.includes(h)?h:'goods')};
@@ -488,12 +540,12 @@ addEventListener('hashchange',fromHash);
 /* ---------- render ---------- */
 let mode=ls.get('kurashi-mode','all'),query='';
 let openPlaces=new Set(ls.get('kurashi-open',[]));
-function render(){renderGoods();renderList();renderMisc();if(!$('v-manage').hidden)renderManage()}
+function render(){renderGoods();renderFood();renderList();if(cloud)renderNotify();renderMisc();if(!$('v-manage').hidden)renderManage()}
 
-function renderStrip(rows){
+function renderStrip(rows,el='strip',nid='nGoods',word='日用品'){
   const urgent=rows.filter(r=>r.c.st==='now'||r.c.st==='out'),soon=rows.filter(r=>r.c.st==='soon');
-  const n=$('nGoods');n.hidden=!urgent.length;n.textContent=urgent.length;
-  if(!rows.length){$('strip').innerHTML=`<h2>まだ日用品がありません</h2><p class="sub">登録すると、ここに買い時が並びます。</p>`;return}
+  const n=$(nid);n.hidden=!urgent.length;n.textContent=urgent.length;
+  if(!rows.length){$(el).innerHTML=`<h2>まだ${word}がありません</h2><p class="sub">登録すると、ここに買い時が並びます。</p>`;return}
   const H=30;let tl='<div class="tl"><div class="ax"></div>';
   [0,7,14,21,28].forEach(d=>{tl+=`<div class="tk" style="left:${d/H*100}%">${d?md(new Date(+today()+d*DAY)):'今日'}</div>`});
   const lanes=[];
@@ -501,7 +553,7 @@ function renderStrip(rows){
     tl+=`<div class="dot" style="left:clamp(24px,${x}%,calc(100% - 24px));top:${lane%2?28:4}px"><span>${esc(r.it.name)}</span><b style="background:var(--${r.c.st==='ok'?'g':r.c.st==='soon'?'a':'r'})"></b></div>`});
   tl+='</div>';
   const al=[...urgent,...soon].map(r=>`<div class="al ${r.c.st==='soon'?'soon':''}"><p><b>${esc(r.it.name)}</b> ${r.c.st==='out'?'がなくなっています':r.c.st==='now'?'を買う時期です（残り約'+r.c.left+'日）':'は '+md(r.c.buyDate)+' ごろに買い時'}</p>${r.c.st==='soon'?'':onList(r.id)?'<span class="chip m">リストに入っています</span>':`<button class="btn s p" data-tolist="${esc(r.id)}">リストに追加</button>`}</div>`).join('');
-  $('strip').innerHTML=`<h2>${urgent.length?`今買うもの ${urgent.length}件`:soon.length?`次の買い物の頃に ${soon.length}件`:'しばらく買い足しは不要です'}</h2><p class="sub">これから30日の「買い時」。なくなる${TH()}日前に、買い物リストへ自動で入ります。</p>${tl}${al?'<div class="alerts">'+al+'</div>':''}`;
+  $(el).innerHTML=`<h2>${urgent.length?`今買うもの ${urgent.length}件`:soon.length?`次の買い物の頃に ${soon.length}件`:'しばらく買い足しは不要です'}</h2><p class="sub">これから30日の「買い時」。${word==='食材'?`次の買い物（${+SET().interval||7}日後）までになくなるものが`:`なくなる${TH()}日前に`}、買い物リストへ自動で入ります。</p>${tl}${al?'<div class="alerts">'+al+'</div>':''}`;
 }
 function rowHtml(id,it){
   const c=calc(it);const nm=`<div class="inm"><b>${esc(it.name)}</b><small>${c?`ストック ${stockText(it)}${c.st==='out'?'':' · '+md(c.outDate)+'になくなる'}`:'もつ日数が未設定'}</small></div>`;
@@ -511,11 +563,11 @@ function rowHtml(id,it){
 }
 function badge(list){const cs=list.map(([,it])=>calc(it)).filter(Boolean);const a=cs.filter(c=>c.st==='now'||c.st==='out').length,b=cs.filter(c=>c.st==='soon').length;return `${a?`<span class="chip r">買い時 ${a}</span>`:''}${b?`<span class="chip a">もうすぐ ${b}</span>`:''}`}
 function renderGoods(){
-  const all=[...S.items];
+  const all=[...S.items].filter(([,it])=>!isFood(it));
   const rows=all.map(([id,it])=>({id,it,c:calc(it)})).filter(r=>r.c).sort((a,b)=>a.c.toBuy-b.c.toBuy);
   renderStrip(rows);
   $('q').hidden=all.length<6&&!query;
-  if(!all.length){$('goods').innerHTML=`<div class="empty"><h3>日用品を登録しましょう</h3><p>よくあるものから選んで、ストックの数と今の残りを入れるだけです。</p><div class="row" style="justify-content:center;margin-top:10px"><button class="btn p" data-new="1">＋ 日用品を登録</button><button class="btn" data-seed="1">例を入れて試す</button></div></div>`;return}
+  if(!all.length){$('goods').innerHTML=`<div class="empty"><h3>日用品を登録しましょう</h3><p>よくあるものから選んで、ストックの数と今の残りを入れるだけです。</p><div class="row" style="justify-content:center;margin-top:10px"><button class="btn p" data-new="goods">＋ 日用品を登録</button><button class="btn" data-seed="1">例を入れて試す</button></div></div>`;return}
   const q=query.trim().toLowerCase();
   const vis=all.filter(([,it])=>!q||(it.name+' '+it.sub+' '+it.variants.map(v=>v.name).join(' ')).toLowerCase().includes(q));
   if(!vis.length){$('goods').innerHTML=`<p class="hint" style="margin-top:14px">見つかりませんでした。</p>`;return}
@@ -601,7 +653,9 @@ document.addEventListener('click',ev=>{
   else if(d.undo){if(undo(d.item,d.undo))openHist(d.item)}
   else if(d.fit){const it=clone(S.items.get(d.fit));const a=rateFromLog(it);if(a){const old=it.days,oldU=it.usage;it.days=a;if(it.usage)it.usage={...it.usage,mode:'direct'};put('items',d.fit,it);toast(`1${it.unit}あたり ${num(a)}日 にしました`,{label:'元に戻す',fn:()=>{const x=clone(S.items.get(d.fit));x.days=old;x.usage=oldU;put('items',d.fit,x)}})}}
   else if(d.edit)openDlg(d.edit);
-  else if(d.new)openDlg(null);
+  else if(d.new)openDlg(null,d.new==='food'?'food':'goods');
+  else if(d.made!==undefined){const rr=lastRecipes[+d.made];if(rr)logMeal(rr)}
+  else if(d.rmmeal){const m=S.meals.get(d.rmmeal);del('meals',d.rmmeal);toast('記録を消しました',{label:'元に戻す',fn:()=>put('meals',d.rmmeal,m)})}
   else if(d.seed)seed();
   else if(d.inc||d.dec){const k=d.inc||d.dec;const e=S.list.get(k);const q=Math.max(1,(+e.qty||1)+(d.inc?1:-1));if(q!==+e.qty)put('list',k,{...e,qty:q})}
   else if(d.ent)openEnt(d.ent);
@@ -621,7 +675,7 @@ $('q').oninput=e=>{query=e.target.value;renderGoods()};
 $('listForm').onsubmit=ev=>{ev.preventDefault();const n=$('lName').value.trim();if(!n)return;addByName(n);$('lName').value='';$('lName').focus()};
 $('m-all').onclick=()=>{mode='all';ls.set('kurashi-mode',mode);renderList()};$('m-store').onclick=()=>{mode='store';ls.set('kurashi-mode',mode);renderList()};
 $('clearDone').onclick=()=>{const gone=[...S.list].filter(([,e])=>e.done);if(!gone.length)return;gone.forEach(([id])=>del('list',id));toast(gone.length+'件を消しました',{label:'元に戻す',fn:()=>gone.forEach(([id,e])=>put('list',id,e))})};
-$('addItem').onclick=()=>openDlg(null);
+$('addItem').onclick=()=>openDlg(null,'goods');$('addFood').onclick=()=>openDlg(null,'food');
 $('pClose').onclick=()=>$('pickDlg').close();
 function pick(title,html){$('pTitle').textContent=title;$('pBody').innerHTML=html;if(!$('pickDlg').open)$('pickDlg').showModal()}
 
@@ -637,7 +691,7 @@ function openHist(id){
 }
 
 /* ---------- item editor ---------- */
-let editId=null,editStock=null,dmode='direct',newStock=0,newLvl=0.5,presetPlace='';
+let editArea='goods',editId=null,editStock=null,dmode='direct',newStock=0,newLvl=0.5,presetPlace='';
 const LVLS=[[1,'満タン'],[0.75,'3/4'],[0.5,'半分'],[0.25,'1/4'],[0.1,'わずか'],[0,'なし']];
 function lvlHtml(sel){return LVLS.map(([v,l])=>`<button type="button" data-lvl="${v}" aria-pressed="${sel!=null&&Math.abs(sel-v)<0.01}">${l}</button>`).join('')}
 function nearestLvl(f){let b=LVLS[0][0];LVLS.forEach(([v])=>{if(v>0&&Math.abs(v-f)<Math.abs(b-f))b=v});return b}
@@ -652,7 +706,7 @@ function syncEd(){const u=$('fUnit').value.trim()||'個',cu=$('uUnit').value.tri
   $('dm-use').setAttribute('aria-pressed',dmode==='use');$('dm-direct').setAttribute('aria-pressed',dmode==='direct');
   $('useBox').hidden=dmode!=='use';$('lDays').hidden=dmode!=='direct';
   const d=useDays();$('uRes').innerHTML=d?`→ 基準1${esc(u)}で <b style="color:var(--ink)">約${num(d)}日</b> もちます`:'中身の量・1回の量・回数を入れると、もつ日数を計算します。';
-  const cs=$('fCat').value.trim();$('subNames').innerHTML=(SUBS[cs]||[]).map(s=>`<option value="${esc(s)}">`).join('');
+  const cs=$('fCat').value.trim();$('subNames').innerHTML=(editArea==='food'?FOOD_GROUPS:(SUBS[cs]||[])).map(s=>`<option value="${esc(s)}">`).join('');
   $('fStockV').textContent=newStock;$('fLvl').innerHTML=lvlHtml(newLvl)}
 ['fUnit','uUnit','uContent','uPer','uTimes','fCat'].forEach(k=>$(k).addEventListener('input',syncEd));$('uSpan').onchange=syncEd;
 $('dm-use').onclick=()=>{dmode='use';syncEd()};$('dm-direct').onclick=()=>{if(dmode==='use'&&useDays())$('fDays').value=useDays();dmode='direct';syncEd()};
@@ -664,13 +718,14 @@ function renderStockEdit(){const it=S.items.get(editId);const vn=v=>it.variants.
     if(v===0)editStock.cur=null;else{const base=editStock.cur||{v:it.variants[0].id,amount:+it.variants[0].amount||1,log:null};editStock.cur={...base,at:atFor(v,base.amount,curDays()||it.days)}}renderStockEdit()};
   $('stockBox').innerHTML=editStock.stock.length?editStock.stock.map(p=>`<div class="pk ${p.gone?'gone':''}"><span>未開封 ${vn(p.v)}${p.at?' <small>'+mdS(p.at)+'追加</small>':''}</span><button type="button" class="btn s x t" data-pk="${esc(p.id)}">${p.gone?'戻す':'✕'}</button></div>`).join(''):'<p class="hint">未開封のストックはありません。</p>';
   $('stockBox').querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const p=editStock.stock.find(x=>x.id===b.dataset.pk);p.gone=!p.gone;renderStockEdit()})}
-function renderPresets(){const places=[...new Set(PRESETS.filter(p=>!p.listOnly).map(p=>p.cat))];if(!places.includes(presetPlace))presetPlace=places[0];
+function renderPresets(){const food=editArea==='food';const keyOf=p=>food?p.sub:p.cat;const pool=PRESETS.filter(p=>(p.area||'goods')===editArea);const places=[...new Set(pool.map(keyOf))];if(!places.includes(presetPlace))presetPlace=places[0];
   $('presetPlaces').innerHTML=places.map(c=>`<button type="button" data-pp="${esc(c)}" aria-pressed="${c===presetPlace}">${esc(c)}</button>`).join('');
-  const list=PRESETS.filter(p=>!p.listOnly&&p.cat===presetPlace&&!itemByName(p.n));const subs=[...new Set(list.map(p=>p.sub||''))];
-  $('presets').innerHTML=list.length?subs.map(s=>`${s?`<small class="psub">${esc(s)}</small>`:''}${list.filter(p=>(p.sub||'')===s).map(p=>`<button type="button" data-preset="${PRESETS.indexOf(p)}">${esc(p.n)}</button>`).join('')}`).join(''):'<p class="hint">この場所のよくあるものは登録済みです。</p>'}
+  const list=pool.filter(p=>keyOf(p)===presetPlace&&!itemByName(p.n));const subs=food?['']:[...new Set(list.map(p=>p.sub||''))];
+  $('presets').innerHTML=list.length?subs.map(s=>`${s?`<small class="psub">${esc(s)}</small>`:''}${list.filter(p=>food||(p.sub||'')===s).map(p=>`<button type="button" data-preset="${PRESETS.indexOf(p)}">${esc(p.n)}</button>`).join('')}`).join(''):'<p class="hint">この場所のよくあるものは登録済みです。</p>'}
 $('presetPlaces').addEventListener('click',ev=>{const b=ev.target.closest('[data-pp]');if(!b)return;presetPlace=b.dataset.pp;renderPresets()});
-function openDlg(id){editId=id;const it=id?S.items.get(id):{...norm({lead:5}),variants:[{id:uid(),name:'通常',amount:1}]};
-  $('dTitle').textContent=id?it.name+' を編集':'日用品を登録';
+function openDlg(id,area){editId=id;const it=id?S.items.get(id):{...norm({lead:5,area}),variants:[{id:uid(),name:'通常',amount:1}]};editArea=it.area||'goods';const food=editArea==='food';
+  $('dTitle').textContent=id?it.name+' を編集':food?'食材を登録':'日用品を登録';
+  $('fCat').closest('label').hidden=food;$('fSub').previousSibling.textContent=food?'分類':'小分類（なくてもOK）';$('fSub').placeholder=food?'例：野菜':'例：調味料';
   $('fName').value=it.name;$('fCat').value=it.cat;$('fSub').value=it.sub||'';$('fUnit').value=it.unit;$('fDays').value=it.days||'';
   const us=it.usage||{};$('uContent').value=us.content||'';$('uUnit').value=us.cu||'';$('uPer').value=us.per||'';$('uTimes').value=us.times||'';$('uSpan').value=String(us.span||1);
   dmode=us.mode==='use'?'use':'direct';newStock=0;newLvl=0.5;
@@ -692,11 +747,11 @@ $('itemForm').onsubmit=ev=>{ev.preventDefault();const name=$('fName').value.trim
   const variants=[...$('vRows').children].map(d=>({id:d.dataset.id,name:d.querySelector('.vn').value.trim()||'通常',amount:+d.querySelector('.va').value>0?+d.querySelector('.va').value:1}));
   const usage={mode:dmode,content:+$('uContent').value||0,cu:$('uUnit').value.trim(),per:+$('uPer').value||0,times:+$('uTimes').value||0,span:+$('uSpan').value||1};
   const days=curDays();
-  const it={...clone(old),name,cat:$('fCat').value.trim(),sub:$('fSub').value.trim(),unit:$('fUnit').value.trim()||'個',days,usage:usage.content||usage.per||usage.times?usage:null,variants,at:old.at||Date.now()};
+  const it={...clone(old),area:editArea,name,cat:editArea==='food'?'':$('fCat').value.trim(),sub:$('fSub').value.trim()||(editArea==='food'?'その他の食材':''),unit:$('fUnit').value.trim()||'個',days,usage:usage.content||usage.per||usage.times?usage:null,variants,at:old.at||Date.now()};
   if(!editId){const v0=it.variants[0];it.stock=Array.from({length:newStock},()=>({id:uid(),v:v0.id,amount:v0.amount,at:iso(today())}));
     it.cur=newLvl>0?{v:v0.id,amount:v0.amount,at:atFor(newLvl,v0.amount,days),log:null}:null}
   if(editStock){it.stock=editStock.stock.filter(p=>!p.gone).map(({gone,...p})=>p);it.cur=editStock.cur}
-  if(it.cat){openPlaces.add(it.cat);if(it.sub)openPlaces.add(it.cat+'/'+it.sub);ls.set('kurashi-open',[...openPlaces])}
+  if(it.area==='food')openPlaces.add('food:'+it.sub);else if(it.cat){openPlaces.add(it.cat);if(it.sub)openPlaces.add(it.cat+'/'+it.sub)}ls.set('kurashi-open',[...openPlaces]);
   put('items',editId||uid(),it);$('dlg').close()};
 
 /* ---------- unit price calculator (per viewer) ---------- */
@@ -754,7 +809,7 @@ $('cUnit').onchange=()=>{C.unit=$('cUnit').value;saveC();updCalc()};
 $('cClear').onclick=()=>{if(C.mode==='kind')C.krows=C.krows.map(()=>({n:'',p:'',q:1,u:''}));else C.srows=C.srows.map(()=>({n:'',p:'',a:''}));saveC();buildCalc()};
 
 /* ---------- presets ---------- */
-const SUBS={'台所':['調味料','食材','キッチン用品'],'洗面所':['オーラルケア','スキンケア・化粧品','ヘアケア'],'掃除':['洗剤','道具'],'リビング':['紙もの','衛生用品','その他']};
+const SUBS={'台所':['キッチン用品'],'洗面所':['オーラルケア','スキンケア・化粧品','ヘアケア'],'掃除':['洗剤','道具'],'リビング':['紙もの','衛生用品','その他']};
 function subOrder(p,s){const a=SUBS[p]||[];const i=a.indexOf(s);return i<0?50:i}
 const P=(n,cat,sub,unit,pp,o={})=>({n,cat,sub,unit,pp,...o});
 const PRESETS=[
@@ -776,6 +831,9 @@ const PRESETS=[
      ['卵','主食・卵・乳製品'],['牛乳','主食・卵・乳製品'],['食パン','主食・卵・乳製品'],['豆腐','主食・卵・乳製品'],['納豆','主食・卵・乳製品'],['ヨーグルト','主食・卵・乳製品'],['麺類','主食・卵・乳製品']]
    .map(([n,g])=>P(n,'台所','食材','個',0,{g,listOnly:1}))
 ];
+const FD={'玉ねぎ':['個',6],'にんじん':['本',8],'じゃがいも':['個',6],'キャベツ':['玉',14,1],'もやし':['袋',3,1],'ねぎ':['本',10],'トマト':['個',4],'きのこ':['パック',6],'鶏肉':['パック',6],'豚肉':['パック',6],'牛肉':['パック',10],'ひき肉':['パック',8],'魚':['パック',8],'ハム・ベーコン':['パック',10],'卵':['パック',10,0,[['10個入り',1]]],'牛乳':['本',4],'食パン':['斤',6],'豆腐':['丁',6],'納豆':['パック',6,0,[['3個パック',1]]],'ヨーグルト':['個',6],'麺類':['袋',10]};
+PRESETS.forEach(p=>{if(p.sub==='調味料'||p.sub==='食材'||p.listOnly){p.area='food';p.sub=p.g||'調味料';p.cat='';p.g=p.sub;
+  const f=FD[p.n];if(f){p.unit=f[0];p.pp=f[1];if(f[2])p.fixed=1;if(f[3])p.v=f[3]}delete p.listOnly}});
 function presetDays(p){const n=Math.max(1,+SET().people||2);return p.fixed?p.pp:Math.round(p.pp/n*10)/10}
 
 /* ---------- one-tap list candidates ---------- */
@@ -796,9 +854,122 @@ function addByName(n,silent){n=n.trim();if(!n)return;const m=itemByName(n);if(na
   const s=SET();if(!m&&!PRESETS.some(p=>p.n===n)&&!(s.custom||[]).includes(n))putSet({custom:[...(s.custom||[]),n].slice(-40)});
   toast(n+' を追加しました',{label:'元に戻す',fn:()=>del('list',id)})}
 
+/* ---------- food tab, AI recipes, meals ---------- */
+const FOOD_GROUPS=['調味料','野菜','肉・魚','主食・卵・乳製品','その他の食材'];
+const isFood=it=>it.area==='food';
+function renderFood(){
+  const all=[...S.items].filter(([,it])=>isFood(it));
+  const rows=all.map(([id,it])=>({id,it,c:calc(it)})).filter(r=>r.c).sort((a,b)=>a.c.toBuy-b.c.toBuy);
+  renderStrip(rows,'fstrip','nFood','食材');
+  if(!all.length){$('foods').innerHTML=`<div class="empty"><h3>食材と調味料を登録しましょう</h3><p>よくあるものから選んで、ストックの数と今の残りを入れるだけです。登録したものから料理を提案できます。</p><div class="row" style="justify-content:center;margin-top:10px"><button class="btn p" data-new="food">＋ 食材を登録</button></div></div>`;}
+  else{const urg=([,it])=>{const c=calc(it);return c?c.toBuy:-1e9};
+    const g=new Map();all.forEach(r=>{const k=r[1].sub||'その他の食材';if(!g.has(k))g.set(k,[]);g.get(k).push(r)});
+    $('foods').innerHTML=[...g.keys()].sort((a,b)=>(FOOD_GROUPS.indexOf(a)+1||99)-(FOOD_GROUPS.indexOf(b)+1||99)).map(k=>{const arr=g.get(k).sort((a,b)=>urg(a)-urg(b));const key='food:'+k;
+      return `<details class="place" data-place="${esc(key)}" ${openPlaces.has(key)?'open':''}><summary>${esc(k)} <small>${arr.length}件</small>${badge(arr)}</summary><div class="ilist">${arr.map(([id,it])=>rowHtml(id,it)).join('')}</div></details>`}).join('')}
+  renderMeals();
+}
+const MOODS=['時短（15分）','ヘルシー','がっつり','作り置き','子ども向け'];let moods=new Set();
+function renderMoods(){$('aiMood').innerHTML=MOODS.map(m=>`<button type="button" data-mood="${esc(m)}" aria-pressed="${moods.has(m)}">${esc(m)}</button>`).join('')}
+$('aiMood').addEventListener('click',ev=>{const b=ev.target.closest('[data-mood]');if(!b)return;const m=b.dataset.mood;moods.has(m)?moods.delete(m):moods.add(m);renderMoods()});
+function pfcBar(p,f,c){const e=p*4+f*9+c*4;if(!(e>0))return '';const pc=x=>Math.round(x/e*100);
+  return `<div class="pfc" title="P${pc(p*4)}% F${pc(f*9)}% C${pc(c*4)}%"><i style="width:${pc(p*4)}%" class="P"></i><i style="width:${pc(f*9)}%" class="F"></i><i style="width:${pc(c*4)}%" class="C"></i></div><div class="pfcl"><span><b class="P"></b>P ${Math.round(p)}g（${pc(p*4)}%）</span><span><b class="F"></b>F ${Math.round(f)}g（${pc(f*9)}%）</span><span><b class="C"></b>C ${Math.round(c)}g（${pc(c*4)}%）</span></div>`}
+let lastRecipes=[];
+function aiErr(e){const m=String(e&&(e.code||'')+' '+(e.message||e)||'');
+  if(e&&e.code==='nocloud')return 'ログインして使う機能です（GitHub Pages の版で使えます）。';
+  if(/app.?check|appcheck|attestation/i.test(m))return 'AIの準備（App Check）がまだ終わっていません。docs/SETUP-NOTIFY-AI.md の手順を確認してください。';
+  if(/api.?not.?enabled|SERVICE_DISABLED|not been used|firebasevertexai|generativelanguage/i.test(m))return 'Firebase で AI Logic（Gemini Developer API）がまだオンになっていません。docs/SETUP-NOTIFY-AI.md の手順を確認してください。';
+  if(/quota|429|RESOURCE_EXHAUSTED|rate/i.test(m))return '無料で使える回数の上限に達しました。しばらくしてからもう一度お試しください。';
+  return 'うまく提案できませんでした。もう一度お試しください。'}
+async function aiJSON(prompt){
+  if(!cloud)throw {code:'nocloud'};
+  if(!cloud.ai){const M=await import(cloud.B+'firebase-ai.js');cloud.AIM=M;cloud.ai=M.getAI(cloud.app,{backend:new M.GoogleAIBackend()})}
+  const models=[cloud.aiModel,...((self.KURASHI&&self.KURASHI.aiModels)||['gemini-3.5-flash-lite','gemini-3.6-flash','gemini-3.5-flash'])].filter((x,i,a)=>x&&a.indexOf(x)===i);
+  let last;for(const name of models){try{const m=cloud.AIM.getGenerativeModel(cloud.ai,{model:name,generationConfig:{responseMimeType:'application/json',temperature:0.7}});
+    const r=await m.generateContent(prompt);const t=r.response.text().replace(/^```(json)?|```$/g,'').trim();cloud.aiModel=name;return JSON.parse(t)}
+    catch(e){last=e;if(!/not.?found|404|unsupported|no longer available|deprecated/i.test(String(e&&e.message)))break}}
+  throw last}
+function foodLines(){return [...S.items.values()].filter(isFood).map(it=>{const c=calc(it);const has=it.cur||it.stock.length;if(!has&&!(c&&c.left>0))return null;
+  return `- ${it.name}（${it.sub||'食材'}${c?`・残り約${c.left}日分`:''}${it.stock.length?`・未開封${it.stock.length}`:''}）`}).filter(Boolean)}
+$('aiGo').onclick=async()=>{const lines=foodLines();if(!lines.length)return toast('先に食材や調味料を登録してください');
+  const ppl=Math.max(1,+SET().people||2);const b=$('aiGo');b.disabled=true;b.textContent='考えています…';$('aiOut').innerHTML='';
+  const prompt=`あなたは日本の家庭料理に詳しいアシスタントです。
+家にある食材と調味料:
+${lines.join('\n')}
+
+条件: ${moods.size?[...moods].join('、'):'特になし'}
+上の食材と調味料をできるだけ使い、買い足すものは各料理2つまでにして、${ppl}人分で作れる家庭料理を3つ提案してください。残りが少ないもの・日持ちしない食材（野菜・肉・魚）を優先して使ってください。
+手順は短く3〜6行。カロリーとPFC（たんぱく質・脂質・炭水化物のグラム）は1人分の目安で、厳密でなくてかまいません。
+次の形のJSONだけを返してください:
+{"recipes":[{"name":"料理名","minutes":15,"uses":["使う家の食材"],"extra":["買い足すもの"],"steps":["手順"],"kcal":500,"p":20,"f":15,"c":60}]}`;
+  try{const o=await aiJSON(prompt);lastRecipes=(o.recipes||[]).slice(0,3);renderRecipes()}
+  catch(e){$('aiOut').innerHTML=`<p class="hint" style="margin-top:10px;color:var(--r)">${esc(aiErr(e))}</p>`}
+  finally{b.disabled=false;b.textContent='もう一度提案してもらう'}};
+function renderRecipes(){$('aiOut').innerHTML=lastRecipes.map((r,i)=>`<div class="rcp"><div class="row sb"><h3>${esc(r.name)}</h3>${r.minutes?`<span class="chip m">約${esc(r.minutes)}分</span>`:''}</div>
+  <p class="hint">使う：${(r.uses||[]).map(esc).join('、')||'—'}</p>
+  ${(r.extra||[]).length?`<div class="row" style="gap:6px">${r.extra.map(x=>`<button type="button" class="btn s" data-q="${esc(x)}">＋ ${esc(x)} をリストへ</button>`).join('')}</div>`:''}
+  <details><summary>作り方</summary><ol>${(r.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>
+  <div class="kc"><b>${Math.round(+r.kcal||0)} kcal</b><small>1人分の目安</small></div>${pfcBar(+r.p||0,+r.f||0,+r.c||0)}
+  <button type="button" class="btn s p" data-made="${i}" style="justify-self:start">作った（記録する）</button></div>`).join('')}
+function logMeal(m){const id=uid();put('meals',id,{date:iso(today()),name:String(m.name||'料理').slice(0,60),kcal:Math.round(+m.kcal||0),p:Math.round(+m.p||0),f:Math.round(+m.f||0),c:Math.round(+m.c||0),by:cloud?cloud.uid:'',at:Date.now()});
+  toast(`${m.name} を記録しました`,{label:'元に戻す',fn:()=>del('meals',id)})}
+function renderMeals(){const me=cloud?cloud.uid:'';const all=[...S.meals].map(([id,m])=>({id,...m})).filter(m=>!m.by||m.by===me);
+  const td=iso(today());const tm=all.filter(m=>m.date===td).sort((a,b)=>a.at-b.at);
+  const sum=a=>a.reduce((s,m)=>({kcal:s.kcal+(+m.kcal||0),p:s.p+(+m.p||0),f:s.f+(+m.f||0),c:s.c+(+m.c||0)}),{kcal:0,p:0,f:0,c:0});
+  const t=sum(tm);const since=iso(new Date(+today()-6*DAY));const wk=all.filter(m=>m.date>=since);const dset=new Set(wk.map(m=>m.date));const w=sum(wk);const nd=Math.max(1,dset.size);
+  $('meals').innerHTML=`<div class="row sb"><h2>食べたもの（目安）</h2><small class="hint">あなたの記録</small></div>
+  <div class="mtot"><div><small>今日</small><b>${Math.round(t.kcal)} kcal</b></div><div><small>7日間の1日平均</small><b>${dset.size?Math.round(w.kcal/nd)+' kcal':'—'}</b></div></div>
+  ${t.kcal?pfcBar(t.p,t.f,t.c):''}<p class="hint">バランスの目安：P 13〜20%・F 20〜30%・C 50〜65%（日本人の食事摂取基準の目標量）</p>
+  ${tm.map(m=>`<div class="pk"><span>${esc(m.name)} <small>${esc(m.kcal)} kcal</small></span><button class="btn s x t" data-rmmeal="${esc(m.id)}" aria-label="${esc(m.name)}の記録を消す">✕</button></div>`).join('')}
+  <form class="inv" id="mealForm" style="margin-top:8px" autocomplete="off"><input id="mealIn" placeholder="料理名を入れて記録（例：カレーライス）" aria-label="料理名"><button class="btn s p">記録</button></form>`;
+  $('mealForm').onsubmit=async ev=>{ev.preventDefault();const n=$('mealIn').value.trim();if(!n)return;const bt=ev.target.querySelector('button');bt.disabled=true;bt.textContent='計算中…';
+    try{const o=await aiJSON(`料理「${n}」1人分のカロリーとPFC（たんぱく質・脂質・炭水化物のグラム）の一般的な目安を、厳密でなくてよいので推定して、次の形のJSONだけを返してください: {"name":"${n.replace(/"/g,'')}","kcal":0,"p":0,"f":0,"c":0}`);logMeal({...o,name:n})}
+    catch(e){toast(aiErr(e))}finally{bt.disabled=false;bt.textContent='記録'}}}
+
+/* ---------- notifications (per user, per device) ---------- */
+const WD=['日','月','火','水','木','金','土'];
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function myNotify(){const d=cloud&&S.notify.get(cloud.uid);const mon=new Date(today());mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+  return {on:false,days:[6],every:1,time:9,anchor:iso(mon),tokens:[],...(d||{})}}
+function saveNotify(p){if(!cloud)return;const me=(cloud.members||[]).find(m=>m.id===cloud.uid);put('notify',cloud.uid,{...myNotify(),...p,name:me?me.name:''})}
+$('nfTime').innerHTML=Array.from({length:17},(_,i)=>i+6).map(h=>`<option value="${h}">${h}:00</option>`).join('');
+function renderNotify(){if(!cloud)return;$('notifyBox').hidden=false;const n=myNotify();const tok=ls.get('kurashi-push',null);const here=!!tok&&(n.tokens||[]).includes(tok);
+  const ready=!!(self.KURASHI&&self.KURASHI.vapidKey);
+  $('nfState').textContent=!ready?'通知の準備（Firebase の設定）がまだ終わっていません。docs/SETUP-NOTIFY-AI.md を確認してください。':isIOS&&!standalone()?'iPhone・iPad では、ホーム画面に追加したアプリから開くと通知をオンにできます。':here?'この端末に通知が届きます。':'この端末では、まだ通知を受け取っていません。';
+  $('nfOn').hidden=here||!ready;$('nfSet').hidden=!n.on;
+  $('nfDays').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button type="button" data-nfd="${d}" aria-pressed="${n.days.includes(d)}">${WD[d]}</button>`).join('');
+  $('nfEvery').value=String(n.every);$('nfTime').value=String(n.time);$('nfOff').hidden=!here;
+  $('nfRes').textContent=n.days.length?`${n.every>1?n.every+'週ごとの':'毎週'}${n.days.map(d=>WD[d]).join('・')}曜日 ${n.time}時ごろに、買い時のものと買い物リストの件数をお知らせします（数十分遅れることがあります）。`:'曜日を1つ以上選んでください。'}
+$('nfDays').addEventListener('click',ev=>{const b=ev.target.closest('[data-nfd]');if(!b)return;const d=+b.dataset.nfd;const n=myNotify();const days=n.days.includes(d)?n.days.filter(x=>x!==d):[...n.days,d];saveNotify({days})});
+$('nfEvery').onchange=()=>saveNotify({every:+$('nfEvery').value});$('nfTime').onchange=()=>saveNotify({time:+$('nfTime').value});
+$('nfOn').onclick=async()=>{const K=self.KURASHI||{};if(!K.vapidKey)return toast('通知の準備がまだです');
+  if(isIOS&&!standalone())return toast('ホーム画面に追加したアプリから開いて、もう一度押してください');
+  if(!('Notification' in window)||!('serviceWorker' in navigator))return toast('このブラウザは通知に対応していません');
+  const b=$('nfOn');b.disabled=true;
+  try{const M=await import(cloud.B+'firebase-messaging.js');if(!(await M.isSupported()))throw {message:'unsupported'};
+    const perm=await Notification.requestPermission();if(perm!=='granted'){toast('通知が許可されませんでした。ブラウザの設定から許可できます');return}
+    const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+    const token=await M.getToken(M.getMessaging(cloud.app),{vapidKey:K.vapidKey,serviceWorkerRegistration:reg});
+    ls.set('kurashi-push',token);const n=myNotify();saveNotify({on:true,tokens:[...new Set([...(n.tokens||[]),token])].slice(-10)});toast('この端末で通知を受け取ります')}
+  catch(e){toast(e&&e.message==='unsupported'?'このブラウザは通知に対応していません':'通知をオンにできませんでした')}finally{b.disabled=false}};
+$('nfOff').onclick=()=>{const tok=ls.get('kurashi-push',null);const n=myNotify();const tokens=(n.tokens||[]).filter(t=>t!==tok);saveNotify({tokens,on:tokens.length>0});ls.set('kurashi-push',null);toast('この端末の通知をやめました')};
+$('nfTest').onclick=async()=>{try{const reg=await navigator.serviceWorker.getRegistration();if(!reg||Notification.permission!=='granted')throw 0;
+  await reg.showNotification('うちの日用品帳',{body:'テスト：通知はこのように表示されます',icon:'icons/icon-192.png'})}catch(e){toast('先に「この端末で通知を受け取る」を押してください')}};
+
+/* ---------- add to home screen ---------- */
+let instEvt=null;
+function showInstall(){if(window.claude||standalone()||!/^https?:/.test(location.protocol))return;const until=ls.get('kurashi-inst-hide',0);if(until>Date.now())return;
+  if(isIOS){$('instTxt').textContent='Safari の共有ボタン（□に↑）→「ホーム画面に追加」で、アプリのように開けます。通知もオンにできます。';$('instGo').hidden=true;$('install').hidden=false}
+  else if(instEvt){$('instTxt').textContent='アプリのようにすぐ開けて、通知も受け取れます。';$('instGo').hidden=false;$('install').hidden=false}}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;showInstall()});
+$('instGo').onclick=async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;$('install').hidden=true};
+$('instNo').onclick=()=>{ls.set('kurashi-inst-hide',Date.now()+14*DAY);$('install').hidden=true};
+if(!window.claude&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&location.hostname!=='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});
+setTimeout(showInstall,1500);
+
 /* ---------- manage ---------- */
 function renderManage(){const s=SET();$('sInt').value=String(s.interval);$('sBuf').value=String(s.buffer);$('sPpl').value=String(s.people);
-  $('sRes').textContent=`${s.interval}日ごとの買い物に${s.buffer}日の余裕を足して、なくなる${TH()}日前に買い物リストへ自動で入ります。家族の人数は「よくあるものから選ぶ」の目安に使います。`;
+  $('sRes').textContent=`${s.interval}日ごとの買い物に${s.buffer}日の余裕を足して、なくなる${TH()}日前に買い物リストへ自動で入ります（食材は日持ちしないので、次の買い物までになくなるものだけ）。家族の人数は「よくあるものから選ぶ」の目安に使います。`;
   const its=[...S.items].sort((a,b)=>catOrder(catOf(a[1]),catOf(b[1]))||a[1].name.localeCompare(b[1].name,'ja'));
   $('mItems').innerHTML=its.length?its.map(([id,it])=>`<div class="pk"><span>${esc(it.name)} <small>${esc(catOf(it))}${it.store?' · '+esc(it.store):''}</small></span><button class="btn s" data-edit="${esc(id)}">編集</button></div>`).join(''):'<p class="hint">まだありません。</p>';
   const pc=new Map();S.items.forEach(it=>{const k=catOf(it);pc.set(k,(pc.get(k)||0)+1)});
@@ -844,10 +1015,11 @@ const token=()=>{const a=new Uint8Array(15);crypto.getRandomValues(a);return [..
 const GLOGO='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 async function cloudBoot(){
   gate('<h2>読み込み中…</h2>');
-  const V='10.12.2',B=`https://www.gstatic.com/firebasejs/${V}/`;
+  const V='13.4.0',B=`https://www.gstatic.com/firebasejs/${V}/`;
   let A,AU,F;
   try{[A,AU,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')])}catch(e){gate('<h2>読み込めませんでした</h2><p>通信状況を確認して、ページを開き直してください。</p>');return}
-  const app=A.initializeApp(window.FIREBASE_CONFIG);
+  const app=A.initializeApp(self.FIREBASE_CONFIG);const K=self.KURASHI||{};
+  if(K.recaptchaSiteKey){try{const AC=await import(B+'firebase-app-check.js');AC.initializeAppCheck(app,{provider:new AC.ReCaptchaV3Provider(K.recaptchaSiteKey),isTokenAutoRefreshEnabled:true})}catch(e){}}
   const auth=AU.getAuth(app);
   let fs;try{fs=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){fs=F.getFirestore(app)}
   const params=new URLSearchParams(location.search);const invite=params.get('invite');
@@ -856,7 +1028,7 @@ async function cloudBoot(){
   const profile=u=>({name:u.displayName||'',photo:u.photoURL||'',at:Date.now()});
   async function enter(hid,user){
     const hs=await F.getDoc(F.doc(fs,'households',hid));if(!hs.exists())return chooser(user);
-    const h=hs.data();cloud={hid,name:h.name||'うち',invite:h.invite,owner:h.owner,uid:user.uid,F,fs,auth,AU};
+    const h=hs.data();cloud={hid,name:h.name||'うち',invite:h.invite,owner:h.owner,uid:user.uid,F,fs,auth,AU,app,B};
     F.setDoc(F.doc(fs,'households',hid,'members',user.uid),profile(user)).catch(()=>{});
     const ref=(c,id)=>F.doc(fs,'households',hid,c,id);
     attach({collection:c=>({doc:id=>({set:o=>F.setDoc(ref(c,id),o),delete:()=>F.deleteDoc(ref(c,id))}),
@@ -918,7 +1090,7 @@ $('invReset').onclick=async()=>{if(!cloud)return;const b=$('invReset');if(b.data
 $('logout').onclick=()=>{if(cloud)cloud.AU.signOut(cloud.auth)};
 
 /* ---------- boot ---------- */
-fromHash();loadLocal();renderManage();buildCalc();render();
+fromHash();loadLocal();renderManage();buildCalc();renderMoods();render();
 function attach(c){
   db=c;for(const k in S)S[k]=new Map();render();
   let first=0;const timer=setTimeout(()=>{if(first<NCOL)$('mode').textContent='データにまだ接続できません。通信状況を確認してください。'},10000);
@@ -926,7 +1098,7 @@ function attach(c){
     if(!got&&!snap.metadata.fromCache){got=true;if(++first===NCOL){clearTimeout(timer);ready=true;queueAuto()}}render()},()=>{clearTimeout(timer);$('mode').textContent='データを読み込めませんでした。'})}
 }
 (async()=>{
-  if(!window.claude&&window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey)return cloudBoot();
+  if(!window.claude&&self.FIREBASE_CONFIG&&self.FIREBASE_CONFIG.apiKey)return cloudBoot();
   const c=window.claude&&await window.claude.use('db').catch(()=>null);
   if(!c){ready=true;renderMisc();queueAuto();return}
   attach(c);
