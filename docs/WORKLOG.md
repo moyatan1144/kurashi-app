@@ -25,6 +25,7 @@
 - テスト：通知の送信と AI の呼び出しは、Firebase を模した環境でだけ確認（本物での確認は準備のあと）。
 - ウェブプッシュの鍵（VAPID 公開鍵）を `firebase-config.js` に入れた（2026-12-04）。
 - ユーザーがサービスアカウントの鍵を GitHub のシークレット `FIREBASE_SERVICE_ACCOUNT` に登録。端末で通知をオンにして、GitHub Actions の手動実行（今すぐ送る）で通知が届くことを確認（2026-12-04）。
+- reCAPTCHA のサイトキーを `firebase-config.js` に入れた（2026-12-05）。作成時に「reCAPTCHA Classic は非推奨。Google Cloud Fraud Defense を使って」と表示されたが、まず従来の v3 で試す。動かなければ `recaptchaProvider: "enterprise"`（Fraud Defense のキー）に切り替えられるようにした。
 
 ### v7（2026-12-04）
 - 日用品の登録の「今あるもの」を変更：
