@@ -18,7 +18,7 @@ self.KURASHI = {
   // reCAPTCHA v3 のサイトキー（App Check 用）。null のあいだは AI の提案が使えないことがあります。
   recaptchaSiteKey: "6LcYC0AuAAAAAE_3iF7pTTrjQ5DNRSW45qKxZlPP",
   // "v3"（reCAPTCHA v3・従来の方式）か "enterprise"（Google Cloud Fraud Defense の reCAPTCHA）
-  recaptchaProvider: "v3",
+  recaptchaProvider: "enterprise",
   // 使う AI のモデル。上から順に試します。
   aiModels: ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.5-flash"]
 };
