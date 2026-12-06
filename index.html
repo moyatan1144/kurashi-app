@@ -2,7 +2,7 @@
 <title>うちの日用品帳</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, household
    IDEA a drugstore shelf card: each item shows how many days it has left and when to buy
@@ -229,6 +229,41 @@ details{scroll-margin-top:64px}
 @media(max-width:480px){.crow.k{grid-template-columns:2em repeat(2,minmax(0,1fr))}.crow.k .perI{grid-column:2/-1}.irow{grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:4px;padding-inline:10px}}
 @media(max-width:480px){.pace{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}.crow{grid-template-columns:2em minmax(0,1fr) minmax(0,1fr)}.crow .nmI{grid-column:2/-1}.crow .lt{grid-row:span 3}}
+/* ---------- notebook theme (v10) ---------- */
+:root{--paper:light-dark(#f7f3ea,#1a1916);--dot:light-dark(#e4dccb,#2a2823);--rule:light-dark(#d9e5ef,#2c3640);--hl:light-dark(#fff0a8,#5a4a12);--note:light-dark(#fff8d6,#2e2a1a);--noteln:light-dark(#efe3a8,#4a4120);
+  --tg:light-dark(#1f7a4d,#5ccf91);--tf:light-dark(#c2621a,#f0a060);--tl:light-dark(#2f6fb0,#7db3ec);--tc:light-dark(#7a52b3,#b89ae6)}
+body{background-color:var(--paper);background-image:radial-gradient(var(--dot) 1.1px,transparent 1.3px);background-size:22px 22px}
+body::before{background:var(--paper)}
+header.wrap{padding-block:12px 2px}
+.logo{font:600 22px "Klee One","Zen Kaku Gothic New",sans-serif;color:var(--ink);letter-spacing:.04em}
+.logo::first-letter{color:var(--g)}
+.gear{background:var(--bg)}
+nav{background:var(--paper);border-bottom:0}
+nav .wrap{gap:6px;align-items:flex-end;padding-top:6px;border-bottom:3px solid var(--tab,var(--tg))}
+nav:has(#t-goods[aria-selected=true]) .wrap{--tab:var(--tg)}nav:has(#t-food[aria-selected=true]) .wrap{--tab:var(--tf)}
+nav:has(#t-list[aria-selected=true]) .wrap{--tab:var(--tl)}nav:has(#t-calc[aria-selected=true]) .wrap{--tab:var(--tc)}
+#t-goods{--c:var(--tg)}#t-food{--c:var(--tf)}#t-list{--c:var(--tl)}#t-calc{--c:var(--tc)}
+nav button{flex:none;padding:8px 14px 7px;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-bottom:0;border-radius:10px 10px 0 0;background:color-mix(in srgb,var(--c) 12%,var(--paper));color:var(--c);font:700 14px "BIZ UDPGothic",sans-serif;transform:translateY(3px);transition:transform .12s}
+nav button{display:inline-flex;align-items:center;height:34px;line-height:1}nav button[aria-selected=true]{height:38px}
+nav button:hover{transform:translateY(0)}
+nav button[aria-selected=true]{background:var(--c);border-color:var(--c);color:light-dark(#fff,#111);transform:none}
+nav .n{margin-left:5px;min-width:18px;line-height:18px;padding:0 5px;font-size:11px;border:1.5px solid var(--paper)}
+@media(max-width:420px){nav .wrap{gap:4px}nav button{padding:8px 10px 7px;font-size:13px}}
+h2{font-family:"Klee One","Zen Kaku Gothic New",sans-serif;font-weight:600;letter-spacing:.02em}
+#v-goods>.row h2,#v-food>.row h2,#v-calc>h2,#v-manage .row h2{display:inline;background:linear-gradient(transparent 62%,var(--hl) 62%);padding:0 2px}
+.strip{background:var(--note);border:1px solid var(--noteln);border-radius:4px 4px 14px 4px;box-shadow:0 2px 6px rgba(80,60,0,.08)}
+.strip .al{background:color-mix(in srgb,var(--r) 12%,var(--bg))}.strip .al.soon{background:color-mix(in srgb,var(--a) 14%,var(--bg))}
+details.place,.aibox,.mealsd,.verdict,.crow,.empty,.gcard{background:var(--bg);box-shadow:0 1px 0 rgba(0,0,0,.03),0 3px 10px rgba(60,50,20,.06)}
+details.place{border-color:var(--line);border-left:4px solid var(--tab-l,var(--line))}
+#v-goods details.place{--tab-l:color-mix(in srgb,var(--tg) 55%,transparent)}#v-food details.place{--tab-l:color-mix(in srgb,var(--tf) 55%,transparent)}
+details.place>summary,.mealsd>summary{font-family:"Klee One","Zen Kaku Gothic New",sans-serif;font-weight:600}
+details.place[open]>summary{background:color-mix(in srgb,var(--paper) 60%,var(--bg));border-bottom:1px solid var(--rule)}
+.irow,.frow,.li,.pk{border-bottom-color:var(--rule)}
+details.subd{border-top:1px dashed var(--rule)}
+.empty{border:2px dashed var(--dot)}
+#v-list .li{background:var(--bg);padding-inline:8px}
+.grp h3{font-family:"Klee One","Zen Kaku Gothic New",sans-serif;border-bottom-color:var(--tl)}
+input,select{background:var(--bg)}
 </style>
 
 <header class="wrap">
