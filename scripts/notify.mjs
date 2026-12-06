@@ -48,9 +48,9 @@ for (const h of houses.docs) {
   const settings = (await h.ref.collection('settings').doc('main').get()).data() || {};
   const th = (+settings.interval || 7) + (+settings.buffer || 7);
   const items = (await h.ref.collection('items').get()).docs.map(d => d.data());
-  // 食材（調味料・野菜など）は日持ちしないので、次の買い物までに切れるものだけ（アプリと同じ）
-  const isFood = it => it.area === 'food' || (!it.area && ['調味料', '食材'].includes(it.sub));
-  const urgent = items.map(it => ({ name: it.name, left: leftDays(it), th: isFood(it) ? (+settings.interval || 7) : th })).filter(x => x.left != null && x.left <= x.th).sort((a, b) => a.left - b.left);
+  // 食材（野菜・肉など）は買い時を計算しない（アプリと同じ）。調味料は日用品と同じ扱い
+  const isFood = it => it.sub !== '調味料' && (it.area === 'food' || it.sub === '食材');
+  const urgent = items.filter(it => !isFood(it)).map(it => ({ name: it.name, left: leftDays(it) })).filter(x => x.left != null && x.left <= th).sort((a, b) => a.left - b.left);
   const listOpen = (await h.ref.collection('list').get()).docs.filter(d => !d.data().done).length;
   const names = urgent.slice(0, 4).map(x => x.name).join('、') + (urgent.length > 4 ? ` ほか${urgent.length - 4}件` : '');
   const body = urgent.length

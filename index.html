@@ -2,21 +2,21 @@
 <title>うちの日用品帳</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, household
    IDEA a drugstore shelf card: each item shows how many days it has left and when to buy
    PICTURE a 30-day strip of upcoming buy dates on top, remaining-days bars per item
    COLOUR white ground, ink, leaf green leading, tomato for buy-now, amber for soon
-   TYPE Zen Maru Gothic display + Noto Sans JP text
+   TYPE Zen Kaku Gothic New headings + BIZ UDPGothic text (universal-design, high legibility)
    LAYOUT sticky tabs; alerts band, then collapsible place sections; one-line shopping rows */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121513);--ink:light-dark(#1b1f1c,#e9ece8);--mute:light-dark(#5f6862,#9aa39d);--line:light-dark(#dfe4df,#2c332e);--surf:light-dark(#f2f5f1,#1b201c);--g:light-dark(#1f7a4d,#5ccf91);--gt:light-dark(#e3f2e9,#173323);--r:light-dark(#d63d22,#ff7a5c);--rt:light-dark(#fde6e0,#3a1c15);--a:light-dark(#b57500,#f0b545);--at:light-dark(#fdf0d6,#352914)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121513);--ink:light-dark(#1b1f1c,#e9ece8);--mute:light-dark(#4b544e,#aab3ad);--line:light-dark(#d5dbd6,#343c36);--surf:light-dark(#f2f5f1,#1b201c);--g:light-dark(#1f7a4d,#5ccf91);--gt:light-dark(#e3f2e9,#173323);--r:light-dark(#d63d22,#ff7a5c);--rt:light-dark(#fde6e0,#3a1c15);--a:light-dark(#b57500,#f0b545);--at:light-dark(#fdf0d6,#352914)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip;margin:0}
 .wrap{max-width:1100px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:"Zen Maru Gothic",sans-serif;letter-spacing:-.01em;line-height:1.2;margin:0}
+h1,h2,h3{font-family:"Zen Kaku Gothic New",sans-serif;letter-spacing:-.01em;line-height:1.2;margin:0}
 h1{font-size:clamp(28px,5vw,40px)}
 h2{font-size:22px}
 header{padding-block:24px 8px}
@@ -24,19 +24,19 @@ header p{margin:4px 0 0;color:var(--mute)}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
 nav .wrap{display:flex;gap:4px}
-nav button{flex:1;border:0;background:none;color:var(--mute);font:600 15px "Noto Sans JP",sans-serif;padding:14px 2px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:700 15px "BIZ UDPGothic",sans-serif;padding:14px 2px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
 nav button[aria-selected=true]{color:var(--g);border-color:var(--g)}
 nav .n{display:inline-block;min-width:20px;margin-left:4px;padding:0 6px;border-radius:10px;background:var(--r);color:#fff;font-size:12px;line-height:20px}
 @media(max-width:420px){nav button{font-size:14px}nav .n{margin-left:2px;padding:0 5px}}
 main{padding-block:20px 80px}
-.btn{font:600 15px "Noto Sans JP",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;min-height:42px;white-space:nowrap}
+.btn{font:700 15px "BIZ UDPGothic",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;min-height:42px;white-space:nowrap}
 .btn:hover{border-color:var(--g)}
 .btn.p{background:var(--g);border-color:var(--g);color:light-dark(#fff,#0d1a12)}
 .btn.s{padding:6px 10px;min-height:38px;font-size:14px}
 .btn.x{color:var(--r)}
 .btn.t{border:0;background:none;padding:0 8px;min-height:36px}
 .btn:disabled{opacity:.4;cursor:default}
-input,select{font:16px "Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px;width:100%}
+input,select{font:16px "BIZ UDPGothic",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px;width:100%}
 input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:var(--g);margin:0;flex:none}
 input:focus,select:focus,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:1px}
 label{display:block;font-size:14px;color:var(--mute)}
@@ -55,12 +55,12 @@ label.ck{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px
 .al.soon{background:var(--at)}
 .al p{margin:0;flex:1 1 12em}
 details.place{border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
-details.place>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font:700 18px "Zen Maru Gothic",sans-serif;min-height:56px}
+details.place>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font:700 18px "Zen Kaku Gothic New",sans-serif;min-height:56px}
 details.place>summary::-webkit-details-marker{display:none}
 details.place>summary::after{content:"";margin-left:auto;width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .15s}
 details.place[open]>summary::after{transform:rotate(-135deg)}
 details.place[open]>summary{border-bottom:1px solid var(--line);background:var(--surf)}
-summary small{font:14px "Noto Sans JP",sans-serif;color:var(--mute)}
+summary small{font:14px "BIZ UDPGothic",sans-serif;color:var(--mute)}
 .grid{display:grid;gap:12px;padding:12px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;align-content:start}
@@ -83,7 +83,7 @@ summary small{font:14px "Noto Sans JP",sans-serif;color:var(--mute)}
 .empty h3{color:var(--ink);margin-bottom:6px}
 .addbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{border:0;background:none;color:var(--mute);font:600 14px "Noto Sans JP",sans-serif;padding:8px 14px;cursor:pointer;min-height:40px}
+.seg button{border:0;background:none;color:var(--mute);font:700 14px "BIZ UDPGothic",sans-serif;padding:8px 14px;cursor:pointer;min-height:40px}
 .seg button[aria-pressed=true]{background:var(--g);color:light-dark(#fff,#0d1a12)}
 .li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 2px;border-bottom:1px solid var(--line);min-height:54px}
 .nmw{display:flex;align-items:center;gap:6px;min-width:0}
@@ -95,16 +95,16 @@ summary small{font:14px "Noto Sans JP",sans-serif;color:var(--mute)}
 .qty span{min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
 .grp{margin-top:16px}
 .grp h3{display:flex;justify-content:space-between;gap:8px;font-size:18px;padding-bottom:6px;border-bottom:2px solid var(--g)}
-.grp h3 small{font:600 14px "Noto Sans JP",sans-serif;color:var(--mute);white-space:nowrap}
+.grp h3 small{font:700 14px "BIZ UDPGothic",sans-serif;color:var(--mute);white-space:nowrap}
 .calc{display:grid;gap:10px;margin-top:14px}
 .crow{display:grid;grid-template-columns:2.2em minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end;padding:12px;border:1px solid var(--line);border-radius:14px}
 .crow.best{border-color:var(--g);background:var(--gt)}
-.crow .lt{font:700 22px "Zen Maru Gothic",sans-serif;align-self:center;text-align:center;grid-row:span 2}
+.crow .lt{font:700 22px "Zen Kaku Gothic New",sans-serif;align-self:center;text-align:center;grid-row:span 2}
 .crow .res{grid-column:2/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
 .crow .res .bar{height:12px}
 .crow .res b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .verdict{background:var(--surf);border-radius:16px;padding:16px 18px;margin-top:14px}
-.verdict .big{font:700 clamp(22px,4vw,30px) "Zen Maru Gothic",sans-serif;line-height:1.25}
+.verdict .big{font:700 clamp(22px,4vw,30px) "Zen Kaku Gothic New",sans-serif;line-height:1.25}
 .verdict p{margin:4px 0 0;color:var(--mute)}
 dialog{border:0;border-radius:18px;padding:0;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.25)}
 dialog::backdrop{background:rgba(0,0,0,.4)}
@@ -123,7 +123,7 @@ legend{font-weight:600;padding:0 6px}
 .note{font-size:13px;color:var(--mute);margin-top:24px}
 .foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;position:sticky;bottom:-20px;background:var(--bg);padding-block:10px;margin-bottom:-10px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:12px;font-size:14px;z-index:20;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px)}
-.toast button{border:0;background:var(--bg);color:var(--ink);border-radius:8px;font:600 14px "Noto Sans JP",sans-serif;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.toast button{border:0;background:var(--bg);color:var(--ink);border-radius:8px;font:700 14px "BIZ UDPGothic",sans-serif;padding:8px 12px;cursor:pointer;white-space:nowrap}
 .toast:not(:has(button)){padding:10px 16px}
 body.gated nav,body.gated main,body.gated .gear{display:none!important}
 #gate{padding-block:24px 60px}
@@ -147,7 +147,7 @@ header.wrap{display:flex;justify-content:space-between;align-items:flex-start;ga
 .ibar i{display:block;height:100%;background:var(--g)}
 .irow.r .ibar i{background:var(--r)}.irow.a .ibar i{background:var(--a)}
 details.subd{border-top:1px solid var(--line)}
-details.subd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 24px;font:600 15px "Noto Sans JP",sans-serif;min-height:46px;color:var(--ink)}
+details.subd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 24px;font:700 15px "BIZ UDPGothic",sans-serif;min-height:46px;color:var(--ink)}
 details.subd>summary::-webkit-details-marker{display:none}
 details.subd>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg)}
 details.subd[open]>summary::after{transform:rotate(-135deg)}
@@ -158,7 +158,7 @@ details.place[open]>details.subd:first-of-type{border-top:0}
 .stp span{min-width:2.2em;text-align:center;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
 .stp.sm button{width:36px;height:40px}
 .lvl{display:flex;flex-wrap:wrap;gap:6px}
-.lvl button,#presetPlaces button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 12px;font:600 14px "Noto Sans JP",sans-serif;cursor:pointer;min-height:38px}
+.lvl button,#presetPlaces button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 12px;font:700 14px "BIZ UDPGothic",sans-serif;cursor:pointer;min-height:38px}
 .lvl button[aria-pressed=true],#presetPlaces button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:light-dark(#fff,#0d1a12)}
 .psub{display:block;width:100%;font-size:12px;color:var(--mute);margin-top:4px}
 .crow.k{grid-template-columns:2.2em repeat(3,minmax(0,1fr))}
@@ -166,13 +166,13 @@ details.place[open]>details.subd:first-of-type{border-top:0}
 .inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18);max-width:560px;margin:0 auto}
 .inst>div{flex:1}.inst p{margin:2px 0 0;font-size:13px;color:var(--mute)}
 .aibox{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:4px}
-#aiMood button,#nfDays button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 12px;font:600 14px "Noto Sans JP",sans-serif;cursor:pointer;min-height:38px;flex:none}
+#aiMood button,#nfDays button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 12px;font:700 14px "BIZ UDPGothic",sans-serif;cursor:pointer;min-height:38px;flex:none}
 #aiMood button[aria-pressed=true],#nfDays button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:light-dark(#fff,#0d1a12)}
 .rcp{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;display:grid;gap:8px}
 .rcp h3{font-size:18px}
 .rcp details summary{cursor:pointer;color:var(--g);font-weight:600;font-size:14px}
 .rcp ol{margin:6px 0 0;padding-left:1.4em;font-size:15px}
-.kc{display:flex;align-items:baseline;gap:8px}.kc b{font:700 20px "Zen Maru Gothic",sans-serif}.kc small{color:var(--mute);font-size:13px}
+.kc{display:flex;align-items:baseline;gap:8px}.kc b{font:700 20px "Zen Kaku Gothic New",sans-serif}.kc small{color:var(--mute);font-size:13px}
 .pfc{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--surf)}
 .pfc i{display:block;height:100%}
 .P{background:var(--g)}.F{background:var(--a)}.C{background:color-mix(in srgb,var(--ink) 35%,transparent)}
@@ -180,13 +180,40 @@ details.place[open]>details.subd:first-of-type{border-top:0}
 .pfcl b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
 .meals{margin-top:16px;background:var(--surf);border-radius:16px;padding:16px;display:grid;gap:8px}
 .mtot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.mtot small{display:block;font-size:13px;color:var(--mute)}.mtot b{font:700 24px "Zen Maru Gothic",sans-serif;font-variant-numeric:tabular-nums}
+.mtot small{display:block;font-size:13px;color:var(--mute)}.mtot b{font:700 24px "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums}
+.logo{font:700 20px "Zen Kaku Gothic New",sans-serif;letter-spacing:.02em;color:var(--g);align-self:center}
+header.wrap{padding-block:10px 6px;align-items:center}
+nav .sm{display:none}
+@media(max-width:560px){nav .lg{display:none}nav .sm{display:inline}}
+details{scroll-margin-top:64px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.frow:last-child{border-bottom:0}
+.frow.none .inm b{color:var(--mute);font-weight:400}
+.stp.sm span{min-width:3.2em;font-size:16px}
+.stp span small{font-size:11px;color:var(--mute);margin-left:1px;font-weight:400}
+.stp button:disabled{opacity:.3;cursor:default}
+.mealsd{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mealsd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font:700 17px "Zen Kaku Gothic New",sans-serif}
+.mealsd>summary::-webkit-details-marker{display:none}
+.mealsd>summary small{font:400 14px "BIZ UDPGothic",sans-serif;color:var(--mute)}
+.mealsd>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg)}
+.mealsd[open]>summary::after{transform:rotate(-135deg)}
+.mealsd .meals{margin:0;border-radius:0}
+.strip{padding:14px 16px}
+.strip h2{font-size:19px}
+.strip .sub{margin:2px 0 6px;font-size:13px}
+.tl{height:70px;margin-top:2px}
+.tl .ax{top:44px}.tl .tk{top:48px;font-size:12px}
+.alerts{gap:6px;margin-top:10px}
+.al{padding:6px 10px;gap:8px;font-size:14px}
+.al .btn.s{min-height:32px;padding:3px 10px}
+#v-food .aibox{margin-top:14px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
-.chips button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 14px;font:600 14px "Noto Sans JP",sans-serif;cursor:pointer;min-height:38px}
+.chips button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 14px;font:700 14px "BIZ UDPGothic",sans-serif;cursor:pointer;min-height:38px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chips small{opacity:.65;margin-left:4px;font-size:12px}
 .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.quick button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 12px;font:600 14px "Noto Sans JP",sans-serif;cursor:pointer;min-height:38px}
+.quick button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 12px;font:700 14px "BIZ UDPGothic",sans-serif;cursor:pointer;min-height:38px}
 .quick button:hover{border-color:var(--g)}
 .quick button.mine{background:var(--gt);border-color:transparent;color:var(--g)}
 .quick button.more{color:var(--mute);border-style:dashed}
@@ -197,7 +224,7 @@ details.place[open]>details.subd:first-of-type{border-top:0}
 .mrow input{min-height:38px}
 .pace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .pres{display:flex;flex-wrap:wrap;gap:6px}
-#presets button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 12px;font:600 14px "Noto Sans JP",sans-serif;cursor:pointer;min-height:38px}
+#presets button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 12px;font:700 14px "BIZ UDPGothic",sans-serif;cursor:pointer;min-height:38px}
 #presets button.mine{background:var(--g);border-color:var(--g);color:light-dark(#fff,#0d1a12)}
 @media(max-width:480px){.crow.k{grid-template-columns:2em repeat(2,minmax(0,1fr))}.crow.k .perI{grid-column:2/-1}.irow{grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:4px;padding-inline:10px}}
 @media(max-width:480px){.pace{grid-template-columns:minmax(0,1fr)}}
@@ -205,13 +232,13 @@ details.place[open]>details.subd:first-of-type{border-top:0}
 </style>
 
 <header class="wrap">
-  <div><h1>うちの日用品帳</h1><p>日用品の残りと、買い物リストをひとつに。</p></div>
+  <b class="logo">うちの日用品帳</b>
   <button class="btn s gear" id="t-manage" aria-label="管理">⚙ 管理</button>
 </header>
 <section id="gate" class="wrap" hidden><div class="gcard" id="gateBody"></div></section>
 <div class="inst" id="install" hidden><div><b>ホーム画面に追加しませんか？</b><p id="instTxt"></p></div><button class="btn s p" id="instGo" hidden>追加</button><button class="btn t" id="instNo" aria-label="閉じる">✕</button></div>
 <nav><div class="wrap" role="tablist">
-  <button role="tab" id="t-goods" aria-selected="true">日用品<span class="n" id="nGoods" hidden></span></button>
+  <button role="tab" id="t-goods" aria-selected="true"><span class="lg">日用品・調味料</span><span class="sm">日用品</span><span class="n" id="nGoods" hidden></span></button>
   <button role="tab" id="t-food" aria-selected="false">食材<span class="n" id="nFood" hidden></span></button>
   <button role="tab" id="t-list" aria-selected="false">買い物<span class="n" id="nList" hidden></span></button>
   <button role="tab" id="t-calc" aria-selected="false">単価</button>
@@ -221,28 +248,27 @@ details.place[open]>details.subd:first-of-type{border-top:0}
   <section id="v-goods">
     <div class="strip" id="strip"></div>
     <div class="row sb" style="margin-top:20px">
-      <h2>ストック</h2>
-      <button class="btn p" id="addItem">＋ 日用品を登録</button>
+      <h2>日用品・調味料</h2>
+      <button class="btn p" id="addItem">＋ 登録</button>
     </div>
     <input type="search" id="q" placeholder="名前で探す" aria-label="探す" style="margin-top:12px">
     <div id="goods"></div>
   </section>
 
   <section id="v-food" hidden>
-    <div class="strip" id="fstrip"></div>
+    <div class="row sb">
+      <h2>食材の在庫</h2>
+      <button class="btn p" id="addFood">＋ 登録</button>
+    </div>
+    <p class="hint" style="margin-top:2px">買い物リストでチェックすると、ここに自動で入ります。使ったら −。</p>
+    <div id="foods"></div>
     <div class="aibox" id="aiBox">
-      <h2>今あるもので作れる料理</h2>
-      <p class="hint">食材と調味料のストックから、AIが家庭料理を3つ提案します。カロリーとPFCは1人分の目安です。</p>
-      <div class="chips" id="aiMood" style="margin-top:10px"></div>
-      <button class="btn p gbtn" id="aiGo" style="margin-top:10px">料理を提案してもらう</button>
+      <h2>今ある食材で作れる料理</h2>
+      <div class="chips" id="aiMood" style="margin-top:8px"></div>
+      <button class="btn p gbtn" id="aiGo" style="margin-top:8px">料理を提案してもらう</button>
       <div id="aiOut"></div>
     </div>
-    <div class="meals" id="meals"></div>
-    <div class="row sb" style="margin-top:20px">
-      <h2>食材のストック</h2>
-      <button class="btn p" id="addFood">＋ 食材を登録</button>
-    </div>
-    <div id="foods"></div>
+    <details class="mealsd" id="mealsD" data-place="meals"><summary id="mealsSum">食べたもの（目安）</summary><div class="meals" id="meals"></div></details>
   </section>
 
   <section id="v-list" hidden>
@@ -345,9 +371,12 @@ details.place[open]>details.subd:first-of-type{border-top:0}
   </fieldset>
   <fieldset id="nowSet"><legend>今あるもの</legend>
     <div><label>未開封のストック</label><div class="stp" style="margin-top:4px"><button type="button" data-st="-1" aria-label="減らす">−</button><span id="fStockV">0</span><button type="button" data-st="1" aria-label="増やす">＋</button></div></div>
-    <div><label>使っているものの今の残り</label><div class="lvl" id="fLvl" style="margin-top:4px"></div></div>
+    <label>使っているものの今の残り<select id="fLvlS"></select></label>
   </fieldset>
-  <fieldset><legend>どのくらいもつ？</legend>
+  <fieldset id="foodSet"><legend>今ある数</legend>
+    <div class="stp"><button type="button" data-fq2="-1" aria-label="減らす">−</button><span id="fQtyV">0</span><button type="button" data-fq2="1" aria-label="増やす">＋</button></div>
+  </fieldset>
+  <fieldset id="daysSet"><legend>どのくらいもつ？</legend>
     <div class="seg" role="group" aria-label="もつ日数の決め方" style="justify-self:start">
       <button type="button" id="dm-direct" aria-pressed="true">日数で入れる</button>
       <button type="button" id="dm-use" aria-pressed="false">使う量から計算</button>
@@ -363,7 +392,7 @@ details.place[open]>details.subd:first-of-type{border-top:0}
     </div>
     <p class="hint">分からなければ目安のままで大丈夫です。開封を2回すると、実際にもった日数で直せます。</p>
   </fieldset>
-  <fieldset><legend>種類</legend>
+  <fieldset id="varSet"><legend>種類</legend>
     <p class="hint">サイズ違いがあれば追加します。量は「基準の何倍か」（詰め替え2.3倍なら 2.3、12ロールなら 12）。</p>
     <div id="vRows" style="display:grid;gap:6px"></div>
     <button type="button" class="btn s" id="addVar" style="justify-self:start">＋ 種類を追加</button>
@@ -439,8 +468,8 @@ function fail(e){if(e&&e.code==='invalid_argument'){readOnly=true;toast('閲覧�
 /* normalize (also upgrades earlier versions' records) */
 function norm(r){
   r=r||{};
-  const area=r.area||((r.sub==='調味料'||r.sub==='食材'||r.cat==='食材')?'food':'goods');
-  const base={area,name:r.name||'',cat:area==='food'?'':(r.cat||''),sub:area==='food'?(['調味料','野菜','肉・魚','主食・卵・乳製品','その他の食材'].includes(r.sub)?r.sub:(r.name==='米'?'主食・卵・乳製品':'その他の食材')):(r.sub||''),unit:r.unit||'個',days:+r.days||0,usage:r.usage||null,lead:r.lead??5,store:r.store||null,skipKey:r.skipKey??null,at:r.at||0};
+  const seas=r.sub==='調味料';const area=seas?'goods':(r.area==='food'||r.sub==='食材'||r.cat==='食材')?'food':'goods';
+  const base={area,bought:r.bought||null,qty:area==='food'?(r.qty!=null?Math.max(0,+r.qty||0):(r.stock&&r.stock.length||0)+(r.cur?1:0)):0,name:r.name||'',cat:area==='food'?'':(seas?'台所':(r.cat||'')),sub:area==='food'?(['野菜','肉・魚','主食・卵・乳製品','その他の食材'].includes(r.sub)?r.sub:(r.name==='米'?'主食・卵・乳製品':'その他の食材')):(r.sub||''),unit:r.unit||'個',days:+r.days||0,usage:r.usage||null,lead:r.lead??5,store:r.store||null,skipKey:r.skipKey??null,at:r.at||0};
   if(Array.isArray(r.variants))return {...base,variants:r.variants.map(v=>({id:v.id,name:v.name,amount:+v.amount||1})),stock:r.stock||[],cur:r.cur||null,log:r.log||[]};
   const stock=Array.from({length:Math.max(0,+r.stock||0)},(_,i)=>({id:'m'+i,v:'v1',amount:1,at:null}));
   const log=(r.opens||[]).map((d,i)=>({id:'o'+i,type:'open',at:+parse(d),date:d,legacy:true,amount:1}));
@@ -457,11 +486,11 @@ function rateFromLog(it){
   const last=r.slice(-5);return last.length?Math.round(last.reduce((a,b)=>a+b,0)/last.length*10)/10:null;
 }
 function calc(it){
-  if(!(it.days>0))return null;
+  if(it.area==='food'||!(it.days>0))return null;
   const t=today(),per=it.days;
   let cur=0;if(it.cur){cur=Math.max(0,Math.round(it.cur.amount*per-(t-parse(it.cur.at))/DAY))}
   const sDays=Math.round(it.stock.reduce((a,p)=>a+(+p.amount||0),0)*per);
-  const left=cur+sDays,lead=it.area==='food'?(+SET().interval||7):TH(),toBuy=left-lead;
+  const left=cur+sDays,lead=TH(),toBuy=left-lead;
   const st=left<=0?'out':toBuy<=0?'now':toBuy<=(+SET().interval||7)?'soon':'ok';
   return {left,cur,sDays,lead,toBuy,st,buyDate:new Date(+t+Math.max(0,toBuy)*DAY),outDate:new Date(+t+left*DAY),avg:rateFromLog(it)};
 }
@@ -550,7 +579,7 @@ function renderStrip(rows,el='strip',nid='nGoods',word='日用品'){
   [0,7,14,21,28].forEach(d=>{tl+=`<div class="tk" style="left:${d/H*100}%">${d?md(new Date(+today()+d*DAY)):'今日'}</div>`});
   const lanes=[];
   rows.filter(r=>r.c.toBuy<=H).forEach(r=>{const x=Math.max(0,r.c.toBuy)/H*100;let lane=0;while(lanes[lane]!=null&&x-lanes[lane]<14)lane++;lanes[lane]=x;
-    tl+=`<div class="dot" style="left:clamp(24px,${x}%,calc(100% - 24px));top:${lane%2?28:4}px"><span>${esc(r.it.name)}</span><b style="background:var(--${r.c.st==='ok'?'g':r.c.st==='soon'?'a':'r'})"></b></div>`});
+    tl+=`<div class="dot" style="left:clamp(24px,${x}%,calc(100% - 24px));top:${lane%2?20:0}px"><span>${esc(r.it.name)}</span><b style="background:var(--${r.c.st==='ok'?'g':r.c.st==='soon'?'a':'r'})"></b></div>`});
   tl+='</div>';
   const al=[...urgent,...soon].map(r=>`<div class="al ${r.c.st==='soon'?'soon':''}"><p><b>${esc(r.it.name)}</b> ${r.c.st==='out'?'がなくなっています':r.c.st==='now'?'を買う時期です（残り約'+r.c.left+'日）':'は '+md(r.c.buyDate)+' ごろに買い時'}</p>${r.c.st==='soon'?'':onList(r.id)?'<span class="chip m">リストに入っています</span>':`<button class="btn s p" data-tolist="${esc(r.id)}">リストに追加</button>`}</div>`).join('');
   $(el).innerHTML=`<h2>${urgent.length?`今買うもの ${urgent.length}件`:soon.length?`次の買い物の頃に ${soon.length}件`:'しばらく買い足しは不要です'}</h2><p class="sub">これから30日の「買い時」。${word==='食材'?`次の買い物（${+SET().interval||7}日後）までになくなるものが`:`なくなる${TH()}日前に`}、買い物リストへ自動で入ります。</p>${tl}${al?'<div class="alerts">'+al+'</div>':''}`;
@@ -590,7 +619,7 @@ function entInfo(e){const m=entryItem(e);const it=m&&m[1];return {itemId:m&&m[0]
 function liHtml(e){
   const inf=entInfo(e);
   const vtxt=inf.it&&inf.it.variants.length>1?`<span class="chip m">${esc(vName(inf.it,inf.v))}</span>`:'';
-  return `<div class="li ${e.done?'done':''}"><input type="checkbox" data-done="${esc(e._id)}" ${e.done?'checked':''} aria-label="${esc(e.name)}を買った"><div class="nmw"><span class="nm">${esc(e.name)}</span>${e.done?'':leftChip(inf.c)+vtxt}</div>
+  return `<div class="li ${e.done?'done':''}"><input type="checkbox" data-done="${esc(e._id)}" ${e.done?'checked':''} aria-label="${esc(e.name)}を買った"><div class="nmw"><span class="nm">${esc(e.name)}</span>${e.done?'':(inf.it&&isFood(inf.it)?`<span class="chip m">在庫${+inf.it.qty||0}</span>`:leftChip(inf.c)+vtxt)}</div>
   ${e.done?`<span class="hint">×${esc(e.qty||1)}</span>`:`<div class="qty"><button type="button" data-dec="${esc(e._id)}" aria-label="減らす">−</button><span>${esc(e.qty||1)}</span><button type="button" data-inc="${esc(e._id)}" aria-label="増やす">＋</button></div>`}
   <button class="btn t" data-ent="${esc(e._id)}" aria-label="種類・お店・削除">…</button></div>`;
 }
@@ -613,8 +642,14 @@ function renderMisc(){if(cloud){$('mode').textContent=readOnly?'閲覧のみ：�
 
 /* ---------- list actions ---------- */
 function toList(id){const it=S.items.get(id);if(!it||onList(id))return;put('list',uid(),{name:it.name,itemId:id,v:null,qty:1,store:null,done:false,at:Date.now()});toast(it.name+' をリストに追加しました')}
+function foodFor(e,create){const m=entryItem(e);if(m)return isFood(m[1])?m:null;const p=PRESETS.find(x=>x.area==='food'&&x.n===e.name);if(!p||!create)return null;
+  const id=uid();const it={...norm({area:'food',name:p.n,sub:p.sub,unit:p.unit}),variants:[{id:'v1',name:'通常',amount:1}],qty:0,at:Date.now()};return [id,it]}
 function checkEntry(lid,on){
-  const e={...S.list.get(lid)};const inf=entInfo(e);
+  const e={...S.list.get(lid)};
+  const f=foodFor(e,on);
+  if(f&&on){const it={...clone(f[1]),qty:(+f[1].qty||0)+(+e.qty||1),bought:iso(today())};put('items',f[0],it);put('list',lid,{...e,done:true,itemId:f[0],foodAdd:+e.qty||1});return}
+  if(!on&&e.foodAdd){const it=e.itemId&&S.items.get(e.itemId);if(it){const x=clone(it);x.qty=Math.max(0,(+x.qty||0)-e.foodAdd);put('items',e.itemId,x)}put('list',lid,{...e,done:false,foodAdd:0});return}
+  const inf=entInfo(e);
   if(on){e.done=true;if(inf.it)e.logId=addStock(inf.itemId,inf.v,+e.qty||1,inf.store||null);put('list',lid,e)}
   else{if(e.logId&&inf.itemId&&!undo(inf.itemId,e.logId,true))toast('この分はもう開封されているため、ストックは戻せませんでした');e.done=false;e.logId=null;put('list',lid,e)}
 }
@@ -660,6 +695,7 @@ document.addEventListener('click',ev=>{
   else if(d.inc||d.dec){const k=d.inc||d.dec;const e=S.list.get(k);const q=Math.max(1,(+e.qty||1)+(d.inc?1:-1));if(q!==+e.qty)put('list',k,{...e,qty:q})}
   else if(d.ent)openEnt(d.ent);
   else if(d.more)openMore(d.more);
+  else if(d.fq)setFoodQty(d.fq,+d.d);
   else if(d.qg!==undefined){quickG=quickG===d.qg?'':d.qg;renderQuick()}
   else if(d.q)addByName(d.q);
   else if(d.qmore){quickAll=!quickAll;renderQuick()}
@@ -670,7 +706,8 @@ document.addEventListener('click',ev=>{
   else if(d.unhide){const s=SET();putSet({hidden:(s.hidden||[]).filter(x=>x!==d.unhide)})}
 });
 document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.done)checkEntry(t.dataset.done,t.checked)});
-document.addEventListener('toggle',ev=>{const d=ev.target;if(!d.matches||!d.matches('details.place,details.subd')||query)return;const k=d.dataset.place;d.open?openPlaces.add(k):openPlaces.delete(k);ls.set('kurashi-open',[...openPlaces])},true);
+document.addEventListener('toggle',ev=>{const d=ev.target;if(!d.matches||!d.matches('details.place,details.subd,details.mealsd')||query)return;const k=d.dataset.place;d.open?openPlaces.add(k):openPlaces.delete(k);
+  if(d.open&&!d.matches('.mealsd')){const cls=d.classList.contains('subd')?'subd':'place';[...d.parentElement.children].forEach(x=>{if(x!==d&&x.matches&&x.matches('details.'+cls)&&x.open)x.open=false});requestAnimationFrame(()=>{const t=d.getBoundingClientRect().top;if(t<56||t>innerHeight*.45)d.scrollIntoView({block:'start',behavior:'smooth'})})}ls.set('kurashi-open',[...openPlaces])},true);
 $('q').oninput=e=>{query=e.target.value;renderGoods()};
 $('listForm').onsubmit=ev=>{ev.preventDefault();const n=$('lName').value.trim();if(!n)return;addByName(n);$('lName').value='';$('lName').focus()};
 $('m-all').onclick=()=>{mode='all';ls.set('kurashi-mode',mode);renderList()};$('m-store').onclick=()=>{mode='store';ls.set('kurashi-mode',mode);renderList()};
@@ -691,9 +728,9 @@ function openHist(id){
 }
 
 /* ---------- item editor ---------- */
-let editArea='goods',editId=null,editStock=null,dmode='direct',newStock=0,newLvl=0.5,presetPlace='';
-const LVLS=[[1,'満タン'],[0.75,'3/4'],[0.5,'半分'],[0.25,'1/4'],[0.1,'わずか'],[0,'なし']];
-function lvlHtml(sel){return LVLS.map(([v,l])=>`<button type="button" data-lvl="${v}" aria-pressed="${sel!=null&&Math.abs(sel-v)<0.01}">${l}</button>`).join('')}
+let newQty=0,editArea='goods',editId=null,editStock=null,dmode='direct',newStock=0,newLvl=0.5,presetPlace='';
+const LVLS=[[1,'満タン（開けたばかり）'],[0.75,'3/4くらい'],[0.5,'半分くらい'],[0.25,'1/4くらい'],[0.1,'残りわずか'],[0,'使っているものはない']];
+function lvlHtml(sel){return LVLS.map(([v,l])=>`<option value="${v}" ${sel!=null&&Math.abs(sel-v)<0.01?'selected':''}>${l}</option>`).join('')}
 function nearestLvl(f){let b=LVLS[0][0];LVLS.forEach(([v])=>{if(v>0&&Math.abs(v-f)<Math.abs(b-f))b=v});return b}
 function atFor(frac,amount,days){return iso(new Date(+today()-Math.round((1-frac)*amount*(days||0))*DAY))}
 function vRow(v={}){const d=document.createElement('div');d.className='vrow';d.dataset.id=v.id||uid();
@@ -707,14 +744,15 @@ function syncEd(){const u=$('fUnit').value.trim()||'個',cu=$('uUnit').value.tri
   $('useBox').hidden=dmode!=='use';$('lDays').hidden=dmode!=='direct';
   const d=useDays();$('uRes').innerHTML=d?`→ 基準1${esc(u)}で <b style="color:var(--ink)">約${num(d)}日</b> もちます`:'中身の量・1回の量・回数を入れると、もつ日数を計算します。';
   const cs=$('fCat').value.trim();$('subNames').innerHTML=(editArea==='food'?FOOD_GROUPS:(SUBS[cs]||[])).map(s=>`<option value="${esc(s)}">`).join('');
-  $('fStockV').textContent=newStock;$('fLvl').innerHTML=lvlHtml(newLvl)}
+  $('fStockV').textContent=newStock;$('fLvlS').innerHTML=lvlHtml(newLvl);$('fQtyV').textContent=newQty}
 ['fUnit','uUnit','uContent','uPer','uTimes','fCat'].forEach(k=>$(k).addEventListener('input',syncEd));$('uSpan').onchange=syncEd;
 $('dm-use').onclick=()=>{dmode='use';syncEd()};$('dm-direct').onclick=()=>{if(dmode==='use'&&useDays())$('fDays').value=useDays();dmode='direct';syncEd()};
-$('nowSet').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.st){newStock=Math.max(0,newStock+ +b.dataset.st);syncEd()}else if(b.dataset.lvl){newLvl=+b.dataset.lvl;syncEd()}});
+$('nowSet').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b&&b.dataset.st){newStock=Math.max(0,newStock+ +b.dataset.st);syncEd()}});$('fLvlS').onchange=()=>{newLvl=+$('fLvlS').value};
+$('foodSet').addEventListener('click',ev=>{const b=ev.target.closest('[data-fq2]');if(b){newQty=Math.max(0,newQty+ +b.dataset.fq2);syncEd()}});
 function renderStockEdit(){const it=S.items.get(editId);const vn=v=>it.variants.length>1?esc(vName(it,v)):'';
   let f=null;if(editStock.cur){const tot=editStock.cur.amount*(it.days||0);f=tot>0?nearestLvl(Math.max(0,(tot-(today()-parse(editStock.cur.at))/DAY)/tot)):1}
-  $('curBox').innerHTML=`<label>使っているもの${editStock.cur?vn(editStock.cur.v):''}の今の残り</label><div class="lvl" id="eLvl" style="margin:4px 0 8px">${lvlHtml(editStock.cur?f:0)}</div>`;
-  $('eLvl').onclick=ev=>{const b=ev.target.closest('[data-lvl]');if(!b)return;const v=+b.dataset.lvl;
+  $('curBox').innerHTML=`<label style="margin-bottom:8px">使っているもの${editStock.cur?vn(editStock.cur.v):''}の今の残り<select id="eLvl">${lvlHtml(editStock.cur?f:0)}</select></label>`;
+  $('eLvl').onchange=()=>{const v=+$('eLvl').value;
     if(v===0)editStock.cur=null;else{const base=editStock.cur||{v:it.variants[0].id,amount:+it.variants[0].amount||1,log:null};editStock.cur={...base,at:atFor(v,base.amount,curDays()||it.days)}}renderStockEdit()};
   $('stockBox').innerHTML=editStock.stock.length?editStock.stock.map(p=>`<div class="pk ${p.gone?'gone':''}"><span>未開封 ${vn(p.v)}${p.at?' <small>'+mdS(p.at)+'追加</small>':''}</span><button type="button" class="btn s x t" data-pk="${esc(p.id)}">${p.gone?'戻す':'✕'}</button></div>`).join(''):'<p class="hint">未開封のストックはありません。</p>';
   $('stockBox').querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const p=editStock.stock.find(x=>x.id===b.dataset.pk);p.gone=!p.gone;renderStockEdit()})}
@@ -731,10 +769,11 @@ function openDlg(id,area){editId=id;const it=id?S.items.get(id):{...norm({lead:5
   dmode=us.mode==='use'?'use':'direct';newStock=0;newLvl=0.5;
   $('vRows').innerHTML='';it.variants.forEach(vRow);
   editStock=id?{cur:it.cur?{...it.cur}:null,stock:it.stock.map(p=>({...p}))}:null;$('stockSet').hidden=!id;if(id)renderStockEdit();
-  $('presetBox').hidden=!!id;$('nowSet').hidden=!!id;if(!id)renderPresets();
+  newQty=food?(+it.qty||0):0;$('foodSet').hidden=!food;$('daysSet').hidden=food;$('varSet').hidden=food;if(food)$('stockSet').hidden=true;
+  $('presetBox').hidden=!!id;$('nowSet').hidden=!!id||food;if(!id)renderPresets();
   $('delItem').hidden=!id;syncEd();$('dlg').showModal();$('dlg').scrollTop=0}
 $('presets').addEventListener('click',ev=>{const b=ev.target.closest('[data-preset]');if(!b)return;const p=PRESETS[+b.dataset.preset];
-  $('fName').value=p.n;$('fCat').value=p.cat;$('fSub').value=p.sub||'';$('fUnit').value=p.unit;$('fDays').value=presetDays(p);dmode='direct';
+  $('fName').value=p.n;$('fCat').value=p.cat;$('fSub').value=p.sub||'';$('fUnit').value=p.unit;$('fDays').value=p.pp?presetDays(p):'';dmode='direct';if(p.area==='food'&&!newQty)newQty=1;
   $('vRows').innerHTML='';(p.v||[['通常',1]]).forEach(([n,a])=>vRow({name:n,amount:a}));
   $('presets').querySelectorAll('button').forEach(x=>x.classList.toggle('mine',x===b));syncEd()});
 $('addVar').onclick=()=>vRow({name:'',amount:1});
@@ -744,6 +783,8 @@ $('delItem').onclick=()=>{if(!editId)return;const b=$('delItem');if(b.dataset.su
 $('itemForm').onsubmit=ev=>{ev.preventDefault();const name=$('fName').value.trim();if(!name)return toast('名前を入れてください');
   const dup=itemByName(name);if(dup&&dup[0]!==editId)return toast('同じ名前が登録済みです');
   const old=editId?S.items.get(editId):norm({});
+  if(editArea==='food'){const sub=$('fSub').value.trim()||'その他の食材';const it={...clone(old),area:'food',name,cat:'',sub,unit:$('fUnit').value.trim()||'個',qty:newQty,variants:old.variants&&old.variants.length?old.variants:[{id:'v1',name:'通常',amount:1}],at:old.at||Date.now()};if(newQty>(+old.qty||0))it.bought=iso(today());
+    openPlaces.add('food:'+sub);ls.set('kurashi-open',[...openPlaces]);put('items',editId||uid(),it);$('dlg').close();return}
   const variants=[...$('vRows').children].map(d=>({id:d.dataset.id,name:d.querySelector('.vn').value.trim()||'通常',amount:+d.querySelector('.va').value>0?+d.querySelector('.va').value:1}));
   const usage={mode:dmode,content:+$('uContent').value||0,cu:$('uUnit').value.trim(),per:+$('uPer').value||0,times:+$('uTimes').value||0,span:+$('uSpan').value||1};
   const days=curDays();
@@ -809,7 +850,7 @@ $('cUnit').onchange=()=>{C.unit=$('cUnit').value;saveC();updCalc()};
 $('cClear').onclick=()=>{if(C.mode==='kind')C.krows=C.krows.map(()=>({n:'',p:'',q:1,u:''}));else C.srows=C.srows.map(()=>({n:'',p:'',a:''}));saveC();buildCalc()};
 
 /* ---------- presets ---------- */
-const SUBS={'台所':['キッチン用品'],'洗面所':['オーラルケア','スキンケア・化粧品','ヘアケア'],'掃除':['洗剤','道具'],'リビング':['紙もの','衛生用品','その他']};
+const SUBS={'台所':['調味料','キッチン用品'],'洗面所':['オーラルケア','スキンケア・化粧品','ヘアケア'],'掃除':['洗剤','道具'],'リビング':['紙もの','衛生用品','その他']};
 function subOrder(p,s){const a=SUBS[p]||[];const i=a.indexOf(s);return i<0?50:i}
 const P=(n,cat,sub,unit,pp,o={})=>({n,cat,sub,unit,pp,...o});
 const PRESETS=[
@@ -832,7 +873,7 @@ const PRESETS=[
    .map(([n,g])=>P(n,'台所','食材','個',0,{g,listOnly:1}))
 ];
 const FD={'玉ねぎ':['個',6],'にんじん':['本',8],'じゃがいも':['個',6],'キャベツ':['玉',14,1],'もやし':['袋',3,1],'ねぎ':['本',10],'トマト':['個',4],'きのこ':['パック',6],'鶏肉':['パック',6],'豚肉':['パック',6],'牛肉':['パック',10],'ひき肉':['パック',8],'魚':['パック',8],'ハム・ベーコン':['パック',10],'卵':['パック',10,0,[['10個入り',1]]],'牛乳':['本',4],'食パン':['斤',6],'豆腐':['丁',6],'納豆':['パック',6,0,[['3個パック',1]]],'ヨーグルト':['個',6],'麺類':['袋',10]};
-PRESETS.forEach(p=>{if(p.sub==='調味料'||p.sub==='食材'||p.listOnly){p.area='food';p.sub=p.g||'調味料';p.cat='';p.g=p.sub;
+PRESETS.forEach(p=>{if(p.sub==='調味料'){p.cat='台所';p.g='調味料'}else if(p.sub==='食材'||p.listOnly){p.area='food';p.sub=p.g||'その他の食材';p.cat='';p.g=p.sub;
   const f=FD[p.n];if(f){p.unit=f[0];p.pp=f[1];if(f[2])p.fixed=1;if(f[3])p.v=f[3]}delete p.listOnly}});
 function presetDays(p){const n=Math.max(1,+SET().people||2);return p.fixed?p.pp:Math.round(p.pp/n*10)/10}
 
@@ -855,19 +896,19 @@ function addByName(n,silent){n=n.trim();if(!n)return;const m=itemByName(n);if(na
   toast(n+' を追加しました',{label:'元に戻す',fn:()=>del('list',id)})}
 
 /* ---------- food tab, AI recipes, meals ---------- */
-const FOOD_GROUPS=['調味料','野菜','肉・魚','主食・卵・乳製品','その他の食材'];
+const FOOD_GROUPS=['野菜','肉・魚','主食・卵・乳製品','その他の食材'];
 const isFood=it=>it.area==='food';
+function foodRow(id,it){const q=+it.qty||0;
+  return `<div class="frow ${q?'':'none'}"><div class="inm"><b>${esc(it.name)}</b><small>${q?(it.bought?mdS(it.bought)+'に買った':'在庫あり'):'なし'}</small></div>${q?'':(onList(id)?'<span class="chip m">リスト</span>':`<button class="btn s" data-tolist="${esc(id)}">リストへ</button>`)}<div class="stp sm"><button type="button" data-fq="${esc(id)}" data-d="-1" aria-label="${esc(it.name)}を減らす" ${q?'':'disabled'}>−</button><span>${q}<small>${esc(it.unit)}</small></span><button type="button" data-fq="${esc(id)}" data-d="1" aria-label="${esc(it.name)}を増やす">＋</button></div><button class="btn t" data-edit="${esc(id)}" aria-label="${esc(it.name)}を編集">…</button></div>`}
 function renderFood(){
-  const all=[...S.items].filter(([,it])=>isFood(it));
-  const rows=all.map(([id,it])=>({id,it,c:calc(it)})).filter(r=>r.c).sort((a,b)=>a.c.toBuy-b.c.toBuy);
-  renderStrip(rows,'fstrip','nFood','食材');
-  if(!all.length){$('foods').innerHTML=`<div class="empty"><h3>食材と調味料を登録しましょう</h3><p>よくあるものから選んで、ストックの数と今の残りを入れるだけです。登録したものから料理を提案できます。</p><div class="row" style="justify-content:center;margin-top:10px"><button class="btn p" data-new="food">＋ 食材を登録</button></div></div>`;}
-  else{const urg=([,it])=>{const c=calc(it);return c?c.toBuy:-1e9};
-    const g=new Map();all.forEach(r=>{const k=r[1].sub||'その他の食材';if(!g.has(k))g.set(k,[]);g.get(k).push(r)});
-    $('foods').innerHTML=[...g.keys()].sort((a,b)=>(FOOD_GROUPS.indexOf(a)+1||99)-(FOOD_GROUPS.indexOf(b)+1||99)).map(k=>{const arr=g.get(k).sort((a,b)=>urg(a)-urg(b));const key='food:'+k;
-      return `<details class="place" data-place="${esc(key)}" ${openPlaces.has(key)?'open':''}><summary>${esc(k)} <small>${arr.length}件</small>${badge(arr)}</summary><div class="ilist">${arr.map(([id,it])=>rowHtml(id,it)).join('')}</div></details>`}).join('')}
+  const all=[...S.items].filter(([,it])=>isFood(it));$('nFood').hidden=true;
+  if(!all.length){$('foods').innerHTML=`<div class="empty"><h3>食材を登録しましょう</h3><p>買い物リストで食材にチェックを入れると、自動でここに入ります。よくあるものから登録もできます。</p><div class="row" style="justify-content:center;margin-top:10px"><button class="btn p" data-new="food">＋ 食材を登録</button></div></div>`;}
+  else{const g=new Map();all.forEach(r=>{const k=r[1].sub||'その他の食材';if(!g.has(k))g.set(k,[]);g.get(k).push(r)});
+    $('foods').innerHTML=[...g.keys()].sort((a,b)=>(FOOD_GROUPS.indexOf(a)+1||99)-(FOOD_GROUPS.indexOf(b)+1||99)).map(k=>{const arr=g.get(k).sort((a,b)=>((+b[1].qty>0)-(+a[1].qty>0))||a[1].name.localeCompare(b[1].name,'ja'));const key='food:'+k;const have=arr.filter(([,it])=>+it.qty>0).length;
+      return `<details class="place" data-place="${esc(key)}" ${openPlaces.has(key)?'open':''}><summary>${esc(k)} <small>あり ${have}／${arr.length}</small></summary><div class="ilist">${arr.map(([id,it])=>foodRow(id,it)).join('')}</div></details>`}).join('')}
   renderMeals();
 }
+function setFoodQty(id,d){const it=clone(S.items.get(id));if(!it)return;const q=Math.max(0,(+it.qty||0)+d);if(q===+it.qty)return;it.qty=q;if(d>0)it.bought=iso(today());put('items',id,it)}
 const MOODS=['時短（15分）','ヘルシー','がっつり','作り置き','子ども向け'];let moods=new Set();
 function renderMoods(){$('aiMood').innerHTML=MOODS.map(m=>`<button type="button" data-mood="${esc(m)}" aria-pressed="${moods.has(m)}">${esc(m)}</button>`).join('')}
 $('aiMood').addEventListener('click',ev=>{const b=ev.target.closest('[data-mood]');if(!b)return;const m=b.dataset.mood;moods.has(m)?moods.delete(m):moods.add(m);renderMoods()});
@@ -888,8 +929,8 @@ async function aiJSON(prompt){
     const r=await m.generateContent(prompt);const t=r.response.text().replace(/^```(json)?|```$/g,'').trim();cloud.aiModel=name;return JSON.parse(t)}
     catch(e){last=e;if(!/not.?found|404|unsupported|no longer available|deprecated/i.test(String(e&&e.message)))break}}
   throw last}
-function foodLines(){return [...S.items.values()].filter(isFood).map(it=>{const c=calc(it);const has=it.cur||it.stock.length;if(!has&&!(c&&c.left>0))return null;
-  return `- ${it.name}（${it.sub||'食材'}${c?`・残り約${c.left}日分`:''}${it.stock.length?`・未開封${it.stock.length}`:''}）`}).filter(Boolean)}
+function foodLines(){const f=[...S.items.values()].filter(it=>isFood(it)&&+it.qty>0).map(it=>`- ${it.name}（${it.sub}・${+it.qty}${it.unit}）`);
+  const sz=[...S.items.values()].filter(it=>!isFood(it)&&it.sub==='調味料'&&(it.cur||it.stock.length)).map(it=>`- ${it.name}（調味料）`);return f.concat(sz)}
 $('aiGo').onclick=async()=>{const lines=foodLines();if(!lines.length)return toast('先に食材や調味料を登録してください');
   const ppl=Math.max(1,+SET().people||2);const b=$('aiGo');b.disabled=true;b.textContent='考えています…';$('aiOut').innerHTML='';
   const prompt=`あなたは日本の家庭料理に詳しいアシスタントです。
@@ -916,7 +957,8 @@ function renderMeals(){const me=cloud?cloud.uid:'';const all=[...S.meals].map(([
   const td=iso(today());const tm=all.filter(m=>m.date===td).sort((a,b)=>a.at-b.at);
   const sum=a=>a.reduce((s,m)=>({kcal:s.kcal+(+m.kcal||0),p:s.p+(+m.p||0),f:s.f+(+m.f||0),c:s.c+(+m.c||0)}),{kcal:0,p:0,f:0,c:0});
   const t=sum(tm);const since=iso(new Date(+today()-6*DAY));const wk=all.filter(m=>m.date>=since);const dset=new Set(wk.map(m=>m.date));const w=sum(wk);const nd=Math.max(1,dset.size);
-  $('meals').innerHTML=`<div class="row sb"><h2>食べたもの（目安）</h2><small class="hint">あなたの記録</small></div>
+  $('mealsSum').innerHTML=`食べたもの（目安）<small>今日 ${Math.round(t.kcal)} kcal</small>`;$('mealsD').open=openPlaces.has('meals');
+  $('meals').innerHTML=`<p class="hint">あなたの記録です。</p>
   <div class="mtot"><div><small>今日</small><b>${Math.round(t.kcal)} kcal</b></div><div><small>7日間の1日平均</small><b>${dset.size?Math.round(w.kcal/nd)+' kcal':'—'}</b></div></div>
   ${t.kcal?pfcBar(t.p,t.f,t.c):''}<p class="hint">バランスの目安：P 13〜20%・F 20〜30%・C 50〜65%（日本人の食事摂取基準の目標量）</p>
   ${tm.map(m=>`<div class="pk"><span>${esc(m.name)} <small>${esc(m.kcal)} kcal</small></span><button class="btn s x t" data-rmmeal="${esc(m.id)}" aria-label="${esc(m.name)}の記録を消す">✕</button></div>`).join('')}
