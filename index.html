@@ -2,7 +2,7 @@
 <title>うちの日用品帳</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@500;700&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, household
    IDEA a drugstore shelf card: each item shows how many days it has left and when to buy
@@ -264,6 +264,72 @@ details.subd{border-top:1px dashed var(--rule)}
 #v-list .li{background:var(--bg);padding-inline:8px}
 .grp h3{font-family:"Klee One","Zen Kaku Gothic New",sans-serif;border-bottom-color:var(--tl)}
 input,select{background:var(--bg)}
+/* ---------- compact + handwritten (v11) ---------- */
+body{font:600 15px/1.5 "Klee One","BIZ UDPGothic",system-ui,sans-serif}
+.btn,nav button,.chips button,.quick button,.lvl button,#presets button,#presetPlaces button,#aiMood button,#nfDays button,.seg button,.toast button{font-family:"Klee One","BIZ UDPGothic",sans-serif;font-weight:600}
+.btn{font-size:14px;padding:6px 12px;min-height:38px;border-radius:9px;border-color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.btn.s{min-height:34px;padding:4px 10px;font-size:14px}
+.btn.t{min-height:34px}
+input,select{font:400 16px "BIZ UDPGothic",sans-serif;min-height:38px;padding:6px 9px;border-radius:8px;border-color:color-mix(in srgb,var(--ink) 25%,transparent)}
+input[type=number]{width:6.5em}
+select{width:auto;max-width:100%}
+#fName,#fCat,#fSub,#lName,#q,#sName,#hhIn,#mealIn,#eNew,#invUrl,.vn,[data-k=n]{width:100%}
+#fUnit{width:6em}
+label{font-size:13px}
+.hint{font-size:12px}
+main{padding-block:12px 72px}
+h2{font-size:19px}
+.row.sb{margin-top:14px!important}
+.two{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end}
+.two>*{flex:1 1 10em}
+.two>*:has(input[type=number]),.two>*:has(#fUnit),.two>label:has(select):not(:has(input)){flex:0 0 auto}
+fieldset{padding:10px 12px;gap:8px;border-color:color-mix(in srgb,var(--ink) 18%,transparent)}
+legend{font-family:"Klee One",sans-serif;font-size:15px}
+dialog form{padding:16px;gap:10px}
+.strip{padding:10px 12px;margin-bottom:4px}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding-bottom:4px}
+.sh b{font:600 17px "Klee One",sans-serif}
+.sh small{font-size:12px;color:var(--mute)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:5px 2px;border-top:1px dashed var(--noteln)}
+.srow b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .sw{font-size:13px;color:var(--mute);white-space:nowrap}
+.srow .sw.ok{color:var(--g)}
+.smore{margin-top:2px;font-size:13px;color:var(--mute)}
+details.place{margin-top:8px;border-radius:12px}
+details.place>summary{padding:9px 14px;min-height:46px;font-size:17px}
+details.subd>summary{padding:7px 14px 7px 20px;min-height:40px;font-size:15px}
+summary small{font-size:12px}
+.irow,.frow{padding:6px 10px 8px;gap:5px}
+.inm b{font-size:15px}.inm small{font-size:12px}
+.irow .btn.s,.frow .btn.s{min-height:32px;padding:3px 9px}
+.stp button{width:38px;height:36px;font-size:18px}
+.stp.sm button{width:32px;height:32px}
+.stp.sm span{min-width:2.8em;font-size:15px}
+.li{min-height:46px;padding:4px 8px;gap:6px}
+.qty button{width:30px;height:32px}
+.quick,.chips{gap:5px}
+.quick button,.chips button{min-height:32px;padding:3px 11px;font-size:14px}
+.qlbl{margin-top:10px;font-size:12px}
+.aibox{padding:12px;gap:4px}
+.gbtn{min-height:44px}
+.crow{padding:10px;gap:6px}
+.crow .lt{font-size:20px}
+.verdict{padding:12px 14px;margin-top:10px}
+.verdict .big{font-family:"Klee One",sans-serif;font-size:22px}
+.mg{margin-top:16px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--ink) 20%,transparent)}
+.mg h3{font-family:"Klee One",sans-serif;font-size:17px;margin-bottom:6px}
+.pk{padding:5px 0}
+#v-list .li{border-bottom:1px solid var(--rule)}
+label:not(.ck)>input,label:not(.ck)>select{display:block;margin-top:3px}
+#presets button,#presetPlaces button,.lvl button,#aiMood button,#nfDays button{min-height:32px;padding:3px 11px;font-size:14px}
+.pres{gap:5px}
+.crow{grid-template-columns:1.8em repeat(2,minmax(0,1fr))}.crow .nmI{grid-column:2/-1}.crow .lt{grid-row:span 3}
+.crow.k{grid-template-columns:1.6em auto auto minmax(0,1fr);gap:4px 8px;padding:8px 10px}
+.crow.k .nmI{grid-column:2/-1}.crow.k .perI{grid-column:auto}.crow.k .res{grid-column:2/-1}.crow.k .lt{grid-row:span 3}
+.crow.k [data-k=p]{width:5.5em}.crow.k .perI select{width:100%}
+.crow .nmI{font-size:0}.crow .nmI input{font-size:16px;margin-top:0}
+.crow.k .res{font-size:14px}
+@media(max-width:480px){.crow.k{grid-template-columns:1.6em auto auto minmax(0,1fr)}.crow.k .perI{grid-column:auto}}
 </style>
 
 <header class="wrap">
@@ -606,18 +672,17 @@ let mode=ls.get('kurashi-mode','all'),query='';
 let openPlaces=new Set(ls.get('kurashi-open',[]));
 function render(){renderGoods();renderFood();renderList();if(cloud)renderNotify();renderMisc();if(!$('v-manage').hidden)renderManage()}
 
+let stripAll=false;
 function renderStrip(rows,el='strip',nid='nGoods',word='日用品'){
   const urgent=rows.filter(r=>r.c.st==='now'||r.c.st==='out'),soon=rows.filter(r=>r.c.st==='soon');
   const n=$(nid);n.hidden=!urgent.length;n.textContent=urgent.length;
-  if(!rows.length){$(el).innerHTML=`<h2>まだ${word}がありません</h2><p class="sub">登録すると、ここに買い時が並びます。</p>`;return}
-  const H=30;let tl='<div class="tl"><div class="ax"></div>';
-  [0,7,14,21,28].forEach(d=>{tl+=`<div class="tk" style="left:${d/H*100}%">${d?md(new Date(+today()+d*DAY)):'今日'}</div>`});
-  const lanes=[];
-  rows.filter(r=>r.c.toBuy<=H).forEach(r=>{const x=Math.max(0,r.c.toBuy)/H*100;let lane=0;while(lanes[lane]!=null&&x-lanes[lane]<14)lane++;lanes[lane]=x;
-    tl+=`<div class="dot" style="left:clamp(24px,${x}%,calc(100% - 24px));top:${lane%2?20:0}px"><span>${esc(r.it.name)}</span><b style="background:var(--${r.c.st==='ok'?'g':r.c.st==='soon'?'a':'r'})"></b></div>`});
-  tl+='</div>';
-  const al=[...urgent,...soon].map(r=>`<div class="al ${r.c.st==='soon'?'soon':''}"><p><b>${esc(r.it.name)}</b> ${r.c.st==='out'?'がなくなっています':r.c.st==='now'?'を買う時期です（残り約'+r.c.left+'日）':'は '+md(r.c.buyDate)+' ごろに買い時'}</p>${r.c.st==='soon'?'':onList(r.id)?'<span class="chip m">リストに入っています</span>':`<button class="btn s p" data-tolist="${esc(r.id)}">リストに追加</button>`}</div>`).join('');
-  $(el).innerHTML=`<h2>${urgent.length?`今買うもの ${urgent.length}件`:soon.length?`次の買い物の頃に ${soon.length}件`:'しばらく買い足しは不要です'}</h2><p class="sub">これから30日の「買い時」。${word==='食材'?`次の買い物（${+SET().interval||7}日後）までになくなるものが`:`なくなる${TH()}日前に`}、買い物リストへ自動で入ります。</p>${tl}${al?'<div class="alerts">'+al+'</div>':''}`;
+  if(!rows.length){$(el).innerHTML=`<div class="sh"><b>まだ${word}がありません</b><small>登録すると、買い時がここに出ます</small></div>`;return}
+  const list=[...urgent,...soon];
+  if(!list.length){const f=rows[0];$(el).innerHTML=`<div class="sh"><b>買い足し不要</b><small>次は ${esc(f.it.name)}（${md(f.c.buyDate)}ごろ）</small></div>`;return}
+  const LIM=4,vis=stripAll?list:list.slice(0,LIM);
+  $(el).innerHTML=`<div class="sh"><b>${urgent.length?`今買う ${urgent.length}件`:''}${urgent.length&&soon.length?'・':''}${soon.length?`もうすぐ ${soon.length}件`:''}</b><small>なくなる${TH()}日前にリストへ自動で入ります</small></div>
+  ${vis.map(r=>`<div class="srow"><b>${esc(r.it.name)}</b><span class="chip ${ST[r.c.st][1]}">${r.c.left<=0?'切れ':'残'+r.c.left+'日'}</span>${r.c.st==='soon'?`<span class="sw">${md(r.c.buyDate)}ごろ</span>`:onList(r.id)?'<span class="sw ok">✓ リスト済</span>':`<button class="btn s" data-tolist="${esc(r.id)}">リストへ</button>`}</div>`).join('')}
+  ${list.length>LIM?`<button class="btn t smore" data-smore="1">${stripAll?'閉じる':'ほか '+(list.length-LIM)+' 件'}</button>`:''}`;
 }
 function rowHtml(id,it){
   const c=calc(it);const nm=`<div class="inm"><b>${esc(it.name)}</b><small>${c?`ストック ${stockText(it)}${c.st==='out'?'':' · '+md(c.outDate)+'になくなる'}`:'もつ日数が未設定'}</small></div>`;
@@ -730,6 +795,7 @@ document.addEventListener('click',ev=>{
   else if(d.inc||d.dec){const k=d.inc||d.dec;const e=S.list.get(k);const q=Math.max(1,(+e.qty||1)+(d.inc?1:-1));if(q!==+e.qty)put('list',k,{...e,qty:q})}
   else if(d.ent)openEnt(d.ent);
   else if(d.more)openMore(d.more);
+  else if(d.smore){stripAll=!stripAll;renderGoods()}
   else if(d.fq)setFoodQty(d.fq,+d.d);
   else if(d.qg!==undefined){quickG=quickG===d.qg?'':d.qg;renderQuick()}
   else if(d.q)addByName(d.q);
