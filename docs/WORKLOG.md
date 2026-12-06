@@ -27,6 +27,7 @@
 - ユーザーがサービスアカウントの鍵を GitHub のシークレット `FIREBASE_SERVICE_ACCOUNT` に登録。端末で通知をオンにして、GitHub Actions の手動実行（今すぐ送る）で通知が届くことを確認（2026-12-04）。
 - reCAPTCHA のサイトキーを `firebase-config.js` に入れた（2026-12-05）。作成時に「reCAPTCHA Classic は非推奨。Google Cloud Fraud Defense を使って」と表示されたが、まず従来の v3 で試す。動かなければ `recaptchaProvider: "enterprise"`（Fraud Defense のキー）に切り替えられるようにした。
 - Firebase の App Check で reCAPTCHA（v3・Classic）の秘密鍵が入力できなかった（Classic の新規登録が終了している様子）ため、Fraud Defense（旧 reCAPTCHA Enterprise）に切り替えた（`recaptchaProvider: "enterprise"`）。
+- 同じサイトキーが Fraud Defense に引き継がれていたので、App Check の Fraud Defense に登録。AI Logic（Gemini Developer API）をオンにし、本番で料理の提案が動くことを確認（2026-12-06）。これで通知・AI の準備はすべて完了。
 
 ### v7（2026-12-04）
 - 日用品の登録の「今あるもの」を変更：
