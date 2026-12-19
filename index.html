@@ -1,4 +1,31 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f7a4d"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="日用品帳"><style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f7a4d"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="日用品帳"><style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* Compact everyday lists; retain 16px form text to avoid mobile zoom. */
+body{font-family:"BIZ UDPGothic",system-ui,sans-serif;font-size:14px;line-height:1.5}
+main{padding-block:12px 64px}
+h2{font-size:18px}h3{font-size:15px}
+.btn{font-size:13px;min-height:34px;padding:5px 10px;border-radius:7px}
+.btn.s{font-size:12px;min-height:32px;padding:4px 8px}
+input,select{min-height:36px;padding:6px 8px;border-radius:7px}
+nav button{padding:9px 4px;font-size:14px}
+details.place>summary{min-height:38px;padding:7px 10px;font-size:15px}
+details.subd>summary{min-height:34px;padding:5px 14px;font-size:14px}
+.inm b{font-size:14px}.irow,.frow{padding:4px 8px;gap:5px}
+#v-list .li{min-height:40px;padding:3px 4px;gap:6px}
+#v-list .li input[type=checkbox]{width:20px;height:20px}
+#v-list .nmw{flex-wrap:wrap;gap:1px 6px}
+#v-list .nm{font-size:14px;font-weight:400}
+#v-list .nmw .chip{font-size:11px;padding:0 4px;background:transparent;border:0;color:var(--mute)}
+#v-list .qty{border:0;border-radius:5px;font-size:12px}
+#v-list .qty button{width:28px;height:32px;font-size:16px}
+#v-list .li .btn.t{min-height:32px;padding:0 5px}
+#v-list .grp h3{font-size:14px;margin-block:12px 3px}
+.list-options{margin-top:8px;color:var(--mute);font-size:12px}
+.list-options>summary{cursor:pointer;padding:5px 0}
+#bulkBar{padding:10px;background:var(--surf);border-radius:8px;margin-bottom:8px}
+#bulkBar .addbar{margin-block:8px 4px}#bulkCount{font-size:12px}
+#listActions{margin:6px 0}#listActions .hint{font-size:11px}
+
+</style></head><body>
 <title>うちの日用品帳</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -340,6 +367,33 @@ details.mgd>summary small{color:var(--mute);font-size:12px}
 details.mgd>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg)}
 details.mgd[open]>summary::after{transform:rotate(-135deg)}
 details.mgd .pk{padding:5px 12px}
+
+/* Compact everyday lists; retain 16px form text to avoid mobile zoom. */
+body{font-family:"BIZ UDPGothic",system-ui,sans-serif;font-size:14px;line-height:1.5}
+main{padding-block:12px 64px}
+h2{font-size:18px}h3{font-size:15px}
+.btn{font-size:13px;min-height:34px;padding:5px 10px;border-radius:7px}
+.btn.s{font-size:12px;min-height:32px;padding:4px 8px}
+input,select{min-height:36px;padding:6px 8px;border-radius:7px}
+nav button{padding:9px 4px;font-size:14px}
+details.place>summary{min-height:38px;padding:7px 10px;font-size:15px}
+details.subd>summary{min-height:34px;padding:5px 14px;font-size:14px}
+.inm b{font-size:14px}.irow,.frow{padding:4px 8px;gap:5px}
+#v-list .li{min-height:40px;padding:3px 4px;gap:6px}
+#v-list .li input[type=checkbox]{width:20px;height:20px}
+#v-list .nmw{flex-wrap:wrap;gap:1px 6px}
+#v-list .nm{font-size:14px;font-weight:400}
+#v-list .nmw .chip{font-size:11px;padding:0 4px;background:transparent;border:0;color:var(--mute)}
+#v-list .qty{border:0;border-radius:5px;font-size:12px}
+#v-list .qty button{width:28px;height:32px;font-size:16px}
+#v-list .li .btn.t{min-height:32px;padding:0 5px}
+#v-list .grp h3{font-size:14px;margin-block:12px 3px}
+.list-options{margin-top:8px;color:var(--mute);font-size:12px}
+.list-options>summary{cursor:pointer;padding:5px 0}
+#bulkBar{padding:10px;background:var(--surf);border-radius:8px;margin-bottom:8px}
+#bulkBar .addbar{margin-block:8px 4px}#bulkCount{font-size:12px}
+#listActions{margin:6px 0}#listActions .hint{font-size:11px}
+
 </style>
 
 <script>try{var t=JSON.parse(localStorage.getItem('kurashi-theme')||'"auto"');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -389,16 +443,23 @@ details.mgd .pk{padding:5px 12px}
       <button class="btn p">追加</button>
     </form>
     <button type="button" class="btn" id="voiceOpen" style="margin-top:8px">🎤 音声・まとめて入力</button>
-    <div id="quick"></div>
+    <details class="list-options"><summary>候補から追加</summary><div id="quick"></div></details>
     <div class="row sb" style="margin-block:14px 4px">
       <div class="seg" role="group" aria-label="表示">
         <button type="button" id="m-all" aria-pressed="true">まとめて</button>
         <button type="button" id="m-store" aria-pressed="false">お店ごと</button>
       </div>
-      <button class="btn s" id="clearDone">買ったものを消す</button>
+      <div class="seg" role="group" aria-label="操作モード"><button id="listNormal" type="button" aria-pressed="true">リスト</button><button id="listEdit" type="button" aria-pressed="false">編集</button></div>
+    </div>
+    <div id="bulkBar" hidden>
+      <div class="row sb"><label class="ck"><input type="checkbox" id="bulkAll">すべて選択</label><span id="bulkCount" role="status">0件選択</span></div>
+      <form id="bulkForm" class="addbar"><input id="bulkStore" list="storeNames" placeholder="振り分け先のお店" aria-label="振り分け先のお店" maxlength="80" required><button class="btn p" id="bulkApply" disabled>変更</button></form>
+      <p class="hint">選んだ品のお店だけを変更します。</p>
+    </div>
+    <div class="row sb" id="listActions"><span class="hint">チェックで購入済み</span><button class="btn t s" id="clearDone">購入済みを消す</button>
     </div>
     <div id="list"></div>
-    <p class="hint" style="margin-top:10px">チェックすると、その個数が日用品のストックに入ります。「…」で種類とお店を変えられます。</p>
+    <details class="list-options"><summary>使い方</summary><p class="hint">リストではチェックで購入・在庫反映。編集ではチェックで選択し、お店をまとめて変更できます。「…」で個別に編集できます。</p></details>
   </section>
 
   <section id="v-calc" hidden>
@@ -701,6 +762,7 @@ addEventListener('hashchange',fromHash);
 
 /* ---------- render ---------- */
 let mode=ls.get('kurashi-mode','all'),query='';
+let listEditing=false;const selectedList=new Set();
 let openPlaces=new Set(ls.get('kurashi-open',[]));
 function render(){refreshVoiceWarnings();renderGoods();renderFood();renderList();if(cloud)renderNotify();renderMisc();if(!$('v-manage').hidden)renderManage()}
 
@@ -751,12 +813,16 @@ function entInfo(e){const m=entryItem(e);const it=m&&m[1];return {itemId:m&&m[0]
 function liHtml(e){
   const inf=entInfo(e);
   const vtxt=inf.it&&inf.it.variants.length>1?`<span class="chip m">${esc(vName(inf.it,inf.v))}</span>`:'';
-  return `<div class="li ${e.done?'done':''}"><input type="checkbox" data-done="${esc(e._id)}" ${e.done?'checked':''} aria-label="${esc(e.name)}を買った"><div class="nmw"><span class="nm">${esc(e.name)}</span>${e.done?'':(inf.it&&isFood(inf.it)?`<span class="chip m">在庫${fmtAmt(+inf.it.qty||0,inf.it.unit)}</span>`:leftChip(inf.c)+vtxt)}</div>
+  return `<div class="li ${e.done&&!listEditing?'done':''}"><input type="checkbox" ${listEditing?'data-select':'data-done'}="${esc(e._id)}" ${(listEditing?selectedList.has(e._id):e.done)?'checked':''} aria-label="${esc(e.name)}を${listEditing?'選択':'買った'}"><div class="nmw"><span class="nm">${esc(e.name)}</span>${e.done?'':(inf.it&&isFood(inf.it)?`<span class="chip m">在庫${fmtAmt(+inf.it.qty||0,inf.it.unit)}</span>`:leftChip(inf.c)+vtxt)}</div>
   ${e.done?`<span class="hint">×${esc(e.qty||1)}${esc(e.unit||'')}</span>`:`<div class="qty"><button type="button" data-dec="${esc(e._id)}" aria-label="減らす">−</button><span>${esc(e.qty||1)}${esc(e.unit||'')}</span><button type="button" data-inc="${esc(e._id)}" aria-label="増やす">＋</button></div>`}
   <button class="btn t" data-ent="${esc(e._id)}" aria-label="種類・お店・削除">…</button></div>`;
 }
 function renderList(){
-  const es=[...S.list].map(([id,e])=>({...e,_id:id})).sort((a,b)=>(a.done-b.done)||(a.at||0)-(b.at||0));
+  for(const id of selectedList)if(!S.list.has(id))selectedList.delete(id);
+  $('listNormal').setAttribute('aria-pressed',!listEditing);$('listEdit').setAttribute('aria-pressed',listEditing);$('bulkBar').hidden=!listEditing;$('listActions').hidden=listEditing;
+  $('bulkCount').textContent=selectedList.size+'件選択';$('bulkApply').disabled=!selectedList.size||readOnly;
+  $('bulkAll').checked=S.list.size>0&&selectedList.size===S.list.size;$('bulkAll').indeterminate=selectedList.size>0&&selectedList.size<S.list.size;
+  const es=[...S.list].map(([id,e])=>({...e,_id:id})).sort((a,b)=>(a.at||0)-(b.at||0)||a._id.localeCompare(b._id));
   const open=es.filter(e=>!e.done).length;const n=$('nList');n.hidden=!open;n.textContent=open;
   $('m-all').setAttribute('aria-pressed',mode==='all');$('m-store').setAttribute('aria-pressed',mode==='store');
   renderQuick();
@@ -771,6 +837,18 @@ function renderList(){
   $('list').innerHTML=keys.map(k=>{const arr=g.get(k);return `<div class="grp"><h3>${k?esc(k):'お店未定'}<small>${arr.filter(e=>!e.done).length}点</small></h3>${arr.map(liHtml).join('')}</div>`}).join('');
 }
 function renderMisc(){if(cloud){$('mode').textContent=readOnly?'閲覧のみ：変更は保存されません。':`おうち「${cloud.name}」のデータです。家族と共有されています。`;return}$('mode').textContent=db?(readOnly?'閲覧のみ：変更は保存されません。':'データはこのページに保存され、共有した家族とも同じ内容が見られます。'):'この表示ではデータはこのブラウザの中だけに保存されます。'}
+
+/* ---------- list modes and bulk store assignment ---------- */
+$('listNormal').onclick=()=>{listEditing=false;selectedList.clear();renderList()};
+$('listEdit').onclick=()=>{listEditing=true;selectedList.clear();renderList()};
+$('bulkAll').onchange=()=>{selectedList.clear();if($('bulkAll').checked)for(const id of S.list.keys())selectedList.add(id);renderList()};
+$('bulkForm').onsubmit=ev=>{ev.preventDefault();if(readOnly||!listEditing)return;
+  const store=$('bulkStore').value.trim();if(!store||!selectedList.size)return;
+  const ids=[...selectedList].filter(id=>S.list.has(id));
+  if(![...S.stores.values()].some(s=>s.name===store))put('stores',uid(),{name:store,at:Date.now()});
+  for(const id of ids)put('list',id,{...S.list.get(id),store});
+  selectedList.clear();renderList();toast(ids.length+'件のお店を変更しました');
+};
 
 /* ---------- list actions ---------- */
 function toList(id){const it=S.items.get(id);if(!it||onList(id))return;put('list',uid(),{name:it.name,itemId:id,v:null,qty:1,store:null,done:false,at:Date.now()});toast(it.name+' をリストに追加しました')}
@@ -840,7 +918,7 @@ document.addEventListener('click',ev=>{
   else if(d.hide){const s=SET();putSet({hidden:[...new Set([...(s.hidden||[]),d.hide])]})}
   else if(d.unhide){const s=SET();putSet({hidden:(s.hidden||[]).filter(x=>x!==d.unhide)})}
 });
-document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.done)checkEntry(t.dataset.done,t.checked)});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.select){t.checked?selectedList.add(t.dataset.select):selectedList.delete(t.dataset.select);renderList()}else if(t.dataset.done&&!listEditing)checkEntry(t.dataset.done,t.checked)});
 document.addEventListener('toggle',ev=>{const d=ev.target;if(!d.matches||!d.matches('details.place,details.subd,details.mealsd')||query)return;const k=d.dataset.place;d.open?openPlaces.add(k):openPlaces.delete(k);ls.set('kurashi-open',[...openPlaces])},true);
 $('q').oninput=e=>{query=e.target.value;renderGoods()};
 $('listForm').onsubmit=ev=>{ev.preventDefault();const n=$('lName').value.trim();if(!n)return;addByName(n);$('lName').value='';$('lName').focus()};
