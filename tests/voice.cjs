@@ -1,0 +1,27 @@
+const {chromium}=require('playwright');
+const fs=require('node:fs');const assert=require('node:assert/strict');
+(async()=>{
+const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.route('https://voice.test/**',r=>{const path=new URL(r.request().url()).pathname;r.fulfill({contentType:path.endsWith('.js')?'text/javascript':'text/html',body:path.endsWith('firebase-config.js')?'self.FIREBASE_CONFIG=null;':fs.readFileSync('index.html','utf8')})});
+await page.route('https://fonts.googleapis.com/**',r=>r.abort());
+await page.addInitScript(()=>{window.SpeechRecognition=class{constructor(){window.rec=this}start(){}stop(){this.onend?.()}abort(){}}});
+await page.goto('https://voice.test/#list');await page.click('#voiceOpen');
+await page.fill('#voiceText','洗剤2個と牛乳1本、卵1パック、とりもも2パック');await page.click('#voiceParse');
+assert.equal(await page.locator('#voiceRows fieldset').count(),4);
+assert.equal(await page.locator('[data-vname]').nth(3).inputValue(),'鶏もも肉');
+await page.locator('[data-vremove]').nth(3).click();await page.click('#voiceAdd');
+assert.match(await page.locator('#voiceResult').innerText(),/3件/);
+await page.fill('#voiceText','洗剤2個、牛乳1本');await page.click('#voiceParse');await page.click('#voiceAdd');assert.match(await page.locator('#voiceResult').innerText(),/リスト済みの2件/);
+await page.fill('#voiceText','米500g');await page.click('#voiceParse');await page.click('#voiceAdd');assert.match(await page.locator('#voiceResult').innerText(),/袋/);
+await page.fill('#voiceText','');await page.click('#voiceMic');await page.evaluate(()=>rec.onresult({resultIndex:0,results:[Object.assign([{transcript:'石けん二個'}],{isFinal:true})]}));await page.click('#voiceMic');await page.click('#voiceParse');assert.equal(await page.locator('[data-vqty]').inputValue(),'2');
+await page.fill('#voiceText','');await page.click('#voiceMic');await page.evaluate(()=>rec.onerror({error:'not-allowed'}));assert.match(await page.locator('#voiceStatus').innerText(),/許可/);assert.equal(await page.locator('#voiceText').isEnabled(),true);
+await page.fill('#voiceText','ティッシュ1箱');await page.click('#voiceParse');await page.locator('[data-vname]').fill('ペーパー');await page.click('#voiceAdd');
+await page.click('#voiceClose');await page.reload();assert.equal(await page.locator('#list .li').count(),4);
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+await page.click('#voiceOpen');await page.fill('#voiceText','洗剤二個、牛乳１本');await page.click('#voiceParse');
+await page.screenshot({path:'/workspace/voice-mobile.png',fullPage:true});
+assert.deepEqual(errors,[]);
+await page.close();const fallback=await browser.newPage();await fallback.route('https://voice.test/**',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('<script src="firebase-config.js"></script>','')}));await fallback.addInitScript(()=>{window.SpeechRecognition=undefined;window.webkitSpeechRecognition=undefined});await fallback.goto('https://voice.test/#list');await fallback.click('#voiceOpen');assert.equal(await fallback.locator('#voiceMic').isDisabled(),true);assert.equal(await fallback.locator('#voiceText').isEnabled(),true);
+await browser.close();console.log('PASS: parsing, correction, batch add, duplicate skip, unit validation, recognition, denial, persistence, mobile layout, unsupported fallback');
+})().catch(e=>{console.error(e);process.exit(1)});
