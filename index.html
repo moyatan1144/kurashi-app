@@ -643,7 +643,7 @@ let autoT;
 function queueAuto(){clearTimeout(autoT);autoT=setTimeout(autoFill,600)}
 function autoFill(){
   if(!ready||readOnly)return;
-  for(const [id,it] of S.items){if(it.sub!=='調味料')continue;const c=calc(it);if(!c||(c.st!=='now'&&c.st!=='out'))continue;
+  for(const [id,it] of S.items){const c=calc(it);if(!c||(c.st!=='now'&&c.st!=='out'))continue;
     if(onList(id)||it.skipKey===autoKey(it))continue;
     const lid='auto-'+id+'-'+autoKey(it);if(S.list.has(lid))continue;
     put('list',lid,{name:it.name,itemId:id,v:null,qty:1,store:null,done:false,auto:true,at:Date.now()});
@@ -702,7 +702,7 @@ addEventListener('hashchange',fromHash);
 /* ---------- render ---------- */
 let mode=ls.get('kurashi-mode','all'),query='';
 let openPlaces=new Set(ls.get('kurashi-open',[]));
-function render(){renderGoods();renderFood();renderList();if(cloud)renderNotify();renderMisc();if(!$('v-manage').hidden)renderManage()}
+function render(){refreshVoiceWarnings();renderGoods();renderFood();renderList();if(cloud)renderNotify();renderMisc();if(!$('v-manage').hidden)renderManage()}
 
 let stripAll=false;
 function renderStrip(rows,el='strip',nid='nGoods',word='日用品'){
@@ -710,9 +710,9 @@ function renderStrip(rows,el='strip',nid='nGoods',word='日用品'){
   const n=$(nid);n.hidden=!urgent.length;n.textContent=urgent.length;
   if(!rows.length){$(el).innerHTML=`<div class="sh"><b>まだ${word}がありません</b><small>登録すると、買い時がここに出ます</small></div>`;return}
   const list=[...urgent,...soon];
-  if(!list.length){$(el).innerHTML=`<div class="sh"><b>買い足し不要</b><small>調味料だけ、なくなる${TH()}日前にリストへ自動で入ります</small></div>`;return}
+  if(!list.length){$(el).innerHTML=`<div class="sh"><b>買い足し不要</b><small>日用品・調味料は、なくなる${TH()}日前にリストへ自動で入ります</small></div>`;return}
   const LIM=4,vis=stripAll?list:list.slice(0,LIM);
-  $(el).innerHTML=`<div class="sh"><b>${urgent.length?`今買う ${urgent.length}件`:''}${urgent.length&&soon.length?'・':''}${soon.length?`もうすぐ ${soon.length}件`:''}</b><small>調味料だけ、なくなる${TH()}日前にリストへ自動で入ります</small></div>
+  $(el).innerHTML=`<div class="sh"><b>${urgent.length?`今買う ${urgent.length}件`:''}${urgent.length&&soon.length?'・':''}${soon.length?`もうすぐ ${soon.length}件`:''}</b><small>日用品・調味料は、なくなる${TH()}日前にリストへ自動で入ります</small></div>
   ${vis.map(r=>`<div class="srow"><b>${esc(r.it.name)}</b><span class="chip ${ST[r.c.st][1]}">${r.c.left<=0?'切れ':'残'+r.c.left+'日'}</span>${r.c.st==='soon'?'<span class="sw">もうすぐ</span>':onList(r.id)?'<span class="sw ok">✓ リスト済</span>':`<button class="btn s" data-tolist="${esc(r.id)}">リストへ</button>`}</div>`).join('')}
   ${list.length>LIM?`<button class="btn t smore" data-smore="1">${stripAll?'閉じる':'ほか '+(list.length-LIM)+' 件'}</button>`:''}`;
 }
@@ -763,7 +763,7 @@ function renderList(){
   $('names').innerHTML=[...S.items.values()].map(it=>`<option value="${esc(it.name)}">`).join('');
   $('storeNames').innerHTML=[...S.stores.values()].map(s=>`<option value="${esc(s.name)}">`).join('');
   const cs=new Set(PLACES);S.items.forEach(it=>it.cat&&cs.add(it.cat));$('catNames').innerHTML=[...cs].map(c=>`<option value="${esc(c)}">`).join('');
-  if(!es.length){$('list').innerHTML=`<div class="empty"><h3>買い物リストは空です</h3><p>上の欄から追加できます。調味料だけ、買い時になると自動で入ります。食材・その他の日用品は手動や音声で追加できます。</p></div>`;return}
+  if(!es.length){$('list').innerHTML=`<div class="empty"><h3>買い物リストは空です</h3><p>上の欄から追加できます。日用品・調味料が買い時になると自動で入ります。食材は手動や音声で追加できます。</p></div>`;return}
   if(mode==='all'){$('list').innerHTML=es.map(liHtml).join('');return}
   const g=new Map();es.forEach(e=>{const k=entInfo(e).store||'';if(!g.has(k))g.set(k,[]);g.get(k).push(e)});
   const order=[...S.stores.values()].sort((a,b)=>(a.at||0)-(b.at||0)).map(s=>s.name);
@@ -1118,10 +1118,30 @@ $('voiceMic').onclick=()=>{
 $('voiceParse').onclick=()=>{
   const rows=parseShoppingSpeech($('voiceText').value);
   if(rows.length>50){invalidateVoice();$('voiceResult').textContent='一度に追加できるのは50品目までです。分けて入力してください。';return}
-  $('voiceRows').innerHTML=rows.map((x,i)=>`<fieldset style="min-width:0;margin:8px 0;padding:10px"><legend>候補 ${i+1}</legend>${itemByName(canonName(x.name))?`<p class="hint">登録済み：${esc(catOf(itemByName(canonName(x.name))[1]))}（品名変更後は登録内容に従います）</p>`:''}<label>品名<input data-vname value="${esc(canonName(x.name))}" maxlength="100" required></label><div class="row"><label>数量<input data-vqty type="number" min="1" max="999" step="1" value="${esc(x.qty)}" required></label><label>単位<input data-vunit value="${esc(x.unit)}" maxlength="10" placeholder="個・本など"></label><button type="button" class="btn" data-vremove>除外</button></div></fieldset>`).join('');
-  $('voiceResult').textContent=rows.length?'品名・数量・単位を確認してください。':'追加する品目を入力してください。';voiceControls();
+  $('voiceRows').innerHTML=rows.map((x,i)=>`<fieldset style="min-width:0;margin:8px 0;padding:10px"><legend>候補 ${i+1}</legend><div data-vwarning aria-live="polite"></div><label>品名<input data-vname value="${esc(canonName(x.name))}" maxlength="100" required></label><div class="row"><label>数量<input data-vqty type="number" min="1" max="999" step="1" value="${esc(x.qty)}" required></label><label>単位<input data-vunit value="${esc(x.unit)}" maxlength="10" placeholder="個・本など"></label><button type="button" class="btn" data-vremove>除外</button></div></fieldset>`).join('');
+  $('voiceResult').textContent=rows.length?'品名・数量・単位を確認してください。':'追加する品目を入力してください。';refreshVoiceWarnings();voiceControls();
 };
-$('voiceRows').onclick=e=>{if(e.target.closest('[data-vremove]')){e.target.closest('fieldset').remove();voiceControls()}};
+$('voiceRows').onclick=e=>{if(e.target.closest('[data-vremove]')){e.target.closest('fieldset').remove();refreshVoiceWarnings();voiceControls()}};
+$('voiceRows').addEventListener('input',e=>{if(!e.target.matches('[data-vconfirm]'))refreshVoiceWarnings()});
+function voiceStock(name){
+  const match=itemByName(name);if(!match)return null;
+  const it=match[1];
+  if(isFood(it))return +it.qty>0?{key:JSON.stringify([match[0],it.qty,it.unit]),text:fmtAmt(+it.qty,it.unit)}:null;
+  if(!it.stock.length&&!it.cur)return null;
+  return {key:JSON.stringify([match[0],it.stock,it.cur]),text:stockText(it)+(it.cur?'・使用中あり':'')};
+}
+function refreshVoiceWarnings(){
+  const seen=new Set();
+  for(const el of $('voiceRows').children){
+    const name=canonName(el.querySelector('[data-vname]').value.trim());
+    const duplicate=nameOnList(name),repeated=seen.has(name);seen.add(name);
+    const stock=voiceStock(name),box=el.querySelector('[data-vwarning]');
+    const key=JSON.stringify([name,el.querySelector('[data-vqty]').value,el.querySelector('[data-vunit]').value,duplicate,repeated,stock?.key]);
+    if(box.dataset.key===key)continue;
+    box.dataset.key=key;
+    box.innerHTML=duplicate?'<p class="hint">買い物リストに登録済みです。この候補は追加しません。</p>':repeated?'<p class="hint">同じ品名の候補があります。最初の候補だけ追加します。</p>':stock?`<p class="hint">アプリに登録された在庫：${esc(stock.text)}</p><label class="row"><input type="checkbox" data-vconfirm>在庫を確認しました。買い足します</label>`:'';
+  }
+}
 $('voiceForm').onsubmit=e=>{e.preventDefault();if(voiceBusy)return;if(readOnly){$('voiceResult').textContent='閲覧のみのため追加できません。';return}
   const rows=[...$('voiceRows').children].map(el=>({name:canonName(el.querySelector('[data-vname]').value.trim()),qty:Number(el.querySelector('[data-vqty]').value),unit:el.querySelector('[data-vunit]').value.trim()}));
   if(!rows.length)return;
@@ -1130,6 +1150,8 @@ $('voiceForm').onsubmit=e=>{e.preventDefault();if(voiceBusy)return;if(readOnly){
     const expected=it&&(it.area==='food'||(!itemByName(x.name)&&foodMeta(x.name)))?(it.pack?'袋':it.unit):null;
     if(x.unit&&((expected&&x.unit!==expected)||/^(g|kg|ml|mL|L)$/.test(x.unit))){$('voiceResult').textContent=x.name+'：数量は'+(expected||'購入する個数')+'で入力してください。重さではなく、購入する袋・パックなどの数を確認してください。';return}
   }
+  refreshVoiceWarnings();
+  if([...$('voiceRows').querySelectorAll('[data-vconfirm]')].some(c=>!c.checked)){$('voiceResult').textContent='在庫がある品があります。買い足す品にチェックするか、候補を除外してください。';return}
   $('voiceAdd').disabled=true;let added=0,skipped=0;
   for(const x of rows){if(nameOnList(x.name)){skipped++;continue}if(addByName(x.name,true,x.qty,x.unit))added++}
   $('voiceRows').replaceChildren();$('voiceText').value='';$('voiceResult').textContent=`${added}件をリストに追加しました。${skipped?`リスト済みの${skipped}件は追加しませんでした。`:''}`;
@@ -1251,7 +1273,7 @@ setTimeout(showInstall,1500);
 
 /* ---------- manage ---------- */
 function renderManage(){const s=SET();$('sInt').value=String(s.interval);$('sBuf').value=String(s.buffer);$('sPpl').value=String(s.people);
-  $('sRes').textContent=`${s.interval}日ごとの買い物に${s.buffer}日の余裕を足して、調味料だけ、なくなる${TH()}日前に買い物リストへ自動で入ります。食材・その他の日用品は手動や音声で追加します。家族の人数は「よくあるものから選ぶ」の目安に使います。`;
+  $('sRes').textContent=`${s.interval}日ごとの買い物に${s.buffer}日の余裕を足して、日用品・調味料は、なくなる${TH()}日前に買い物リストへ自動で入ります。食材は手動や音声で追加します。家族の人数は「よくあるものから選ぶ」の目安に使います。`;
   const grp=(arr,keyFn,order,sub)=>{const g=new Map();arr.forEach(r=>{const k=keyFn(r[1]);if(!g.has(k))g.set(k,[]);g.get(k).push(r)});
     return [...g.keys()].sort(order).map(k=>`<details class="mgd"><summary>${esc(k)}<small>${g.get(k).length}件</small></summary>${g.get(k).sort((a,b)=>(sub?(a[1].sub||'').localeCompare(b[1].sub||'','ja'):0)||a[1].name.localeCompare(b[1].name,'ja')).map(([id,it])=>`<div class="pk"><span>${esc(it.name)} <small>${sub&&it.sub?esc(it.sub):''}${it.store?' · '+esc(it.store):''}</small></span><button class="btn s" data-edit="${esc(id)}">編集</button></div>`).join('')}</details>`).join('')};
   const goods=[...S.items].filter(([,it])=>!isFood(it)),foods=[...S.items].filter(([,it])=>isFood(it));

@@ -10,11 +10,11 @@ const fs=require('node:fs');const assert=require('node:assert/strict');
  localStorage.setItem('kurashi-v1',JSON.stringify({items:[['soy',item('醤油','調味料')],['soap',item('洗剤','キッチン用品')],['chicken',item('鶏もも肉','肉・魚','food')]],list:[['existing',{name:'牛乳',qty:1,done:false}]]}));
  });
  await page.goto('https://auto.test/#list');
- await page.waitForFunction(()=>document.querySelectorAll('#list .li').length===2);
- const names=await page.locator('#list .nm').allTextContents();assert.deepEqual(names.sort(),['牛乳','醤油'].sort());
+ await page.waitForFunction(()=>document.querySelectorAll('#list .li').length===3);
+ const names=await page.locator('#list .nm').allTextContents();assert.deepEqual(names.sort(),['牛乳','醤油','洗剤'].sort());
  // Re-render/requeue without reload's seed script: updating shopping interval triggers autoFill again.
  await page.click('#t-manage');await page.selectOption('#sInt','3');
- await page.waitForTimeout(750);assert.equal(await page.locator('#list .li').count(),2);
- console.log('PASS: only seasonings auto-added; food/household goods excluded; existing list preserved; no duplicates');
+ await page.waitForTimeout(750);assert.equal(await page.locator('#list .li').count(),3);
+ console.log('PASS: seasonings and household goods auto-added; food excluded; existing list preserved; no duplicates');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
