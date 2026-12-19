@@ -643,7 +643,7 @@ let autoT;
 function queueAuto(){clearTimeout(autoT);autoT=setTimeout(autoFill,600)}
 function autoFill(){
   if(!ready||readOnly)return;
-  for(const [id,it] of S.items){const c=calc(it);if(!c||(c.st!=='now'&&c.st!=='out'))continue;
+  for(const [id,it] of S.items){if(it.sub!=='調味料')continue;const c=calc(it);if(!c||(c.st!=='now'&&c.st!=='out'))continue;
     if(onList(id)||it.skipKey===autoKey(it))continue;
     const lid='auto-'+id+'-'+autoKey(it);if(S.list.has(lid))continue;
     put('list',lid,{name:it.name,itemId:id,v:null,qty:1,store:null,done:false,auto:true,at:Date.now()});
@@ -710,9 +710,9 @@ function renderStrip(rows,el='strip',nid='nGoods',word='日用品'){
   const n=$(nid);n.hidden=!urgent.length;n.textContent=urgent.length;
   if(!rows.length){$(el).innerHTML=`<div class="sh"><b>まだ${word}がありません</b><small>登録すると、買い時がここに出ます</small></div>`;return}
   const list=[...urgent,...soon];
-  if(!list.length){$(el).innerHTML=`<div class="sh"><b>買い足し不要</b><small>なくなる${TH()}日前にリストへ自動で入ります</small></div>`;return}
+  if(!list.length){$(el).innerHTML=`<div class="sh"><b>買い足し不要</b><small>調味料だけ、なくなる${TH()}日前にリストへ自動で入ります</small></div>`;return}
   const LIM=4,vis=stripAll?list:list.slice(0,LIM);
-  $(el).innerHTML=`<div class="sh"><b>${urgent.length?`今買う ${urgent.length}件`:''}${urgent.length&&soon.length?'・':''}${soon.length?`もうすぐ ${soon.length}件`:''}</b><small>なくなる${TH()}日前にリストへ自動で入ります</small></div>
+  $(el).innerHTML=`<div class="sh"><b>${urgent.length?`今買う ${urgent.length}件`:''}${urgent.length&&soon.length?'・':''}${soon.length?`もうすぐ ${soon.length}件`:''}</b><small>調味料だけ、なくなる${TH()}日前にリストへ自動で入ります</small></div>
   ${vis.map(r=>`<div class="srow"><b>${esc(r.it.name)}</b><span class="chip ${ST[r.c.st][1]}">${r.c.left<=0?'切れ':'残'+r.c.left+'日'}</span>${r.c.st==='soon'?'<span class="sw">もうすぐ</span>':onList(r.id)?'<span class="sw ok">✓ リスト済</span>':`<button class="btn s" data-tolist="${esc(r.id)}">リストへ</button>`}</div>`).join('')}
   ${list.length>LIM?`<button class="btn t smore" data-smore="1">${stripAll?'閉じる':'ほか '+(list.length-LIM)+' 件'}</button>`:''}`;
 }
@@ -763,7 +763,7 @@ function renderList(){
   $('names').innerHTML=[...S.items.values()].map(it=>`<option value="${esc(it.name)}">`).join('');
   $('storeNames').innerHTML=[...S.stores.values()].map(s=>`<option value="${esc(s.name)}">`).join('');
   const cs=new Set(PLACES);S.items.forEach(it=>it.cat&&cs.add(it.cat));$('catNames').innerHTML=[...cs].map(c=>`<option value="${esc(c)}">`).join('');
-  if(!es.length){$('list').innerHTML=`<div class="empty"><h3>買い物リストは空です</h3><p>上の欄から追加できます。日用品が買い時になると自動で入ります。</p></div>`;return}
+  if(!es.length){$('list').innerHTML=`<div class="empty"><h3>買い物リストは空です</h3><p>上の欄から追加できます。調味料だけ、買い時になると自動で入ります。食材・その他の日用品は手動や音声で追加できます。</p></div>`;return}
   if(mode==='all'){$('list').innerHTML=es.map(liHtml).join('');return}
   const g=new Map();es.forEach(e=>{const k=entInfo(e).store||'';if(!g.has(k))g.set(k,[]);g.get(k).push(e)});
   const order=[...S.stores.values()].sort((a,b)=>(a.at||0)-(b.at||0)).map(s=>s.name);
@@ -1251,7 +1251,7 @@ setTimeout(showInstall,1500);
 
 /* ---------- manage ---------- */
 function renderManage(){const s=SET();$('sInt').value=String(s.interval);$('sBuf').value=String(s.buffer);$('sPpl').value=String(s.people);
-  $('sRes').textContent=`${s.interval}日ごとの買い物に${s.buffer}日の余裕を足して、なくなる${TH()}日前に買い物リストへ自動で入ります（食材は日持ちしないので、次の買い物までになくなるものだけ）。家族の人数は「よくあるものから選ぶ」の目安に使います。`;
+  $('sRes').textContent=`${s.interval}日ごとの買い物に${s.buffer}日の余裕を足して、調味料だけ、なくなる${TH()}日前に買い物リストへ自動で入ります。食材・その他の日用品は手動や音声で追加します。家族の人数は「よくあるものから選ぶ」の目安に使います。`;
   const grp=(arr,keyFn,order,sub)=>{const g=new Map();arr.forEach(r=>{const k=keyFn(r[1]);if(!g.has(k))g.set(k,[]);g.get(k).push(r)});
     return [...g.keys()].sort(order).map(k=>`<details class="mgd"><summary>${esc(k)}<small>${g.get(k).length}件</small></summary>${g.get(k).sort((a,b)=>(sub?(a[1].sub||'').localeCompare(b[1].sub||'','ja'):0)||a[1].name.localeCompare(b[1].name,'ja')).map(([id,it])=>`<div class="pk"><span>${esc(it.name)} <small>${sub&&it.sub?esc(it.sub):''}${it.store?' · '+esc(it.store):''}</small></span><button class="btn s" data-edit="${esc(id)}">編集</button></div>`).join('')}</details>`).join('')};
   const goods=[...S.items].filter(([,it])=>!isFood(it)),foods=[...S.items].filter(([,it])=>isFood(it));
