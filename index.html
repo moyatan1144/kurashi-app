@@ -25,6 +25,23 @@ details.subd>summary{min-height:34px;padding:5px 14px;font-size:14px}
 #bulkBar .addbar{margin-block:8px 4px}#bulkCount{font-size:12px}
 #listActions{margin:6px 0}#listActions .hint{font-size:11px}
 
+
+#v-calc .crow,#v-calc .crow.k{display:grid;grid-template-columns:22px repeat(2,minmax(0,1fr));gap:6px 8px;padding:10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;margin:0}
+#v-calc .crow .lt{grid-column:1;grid-row:1/4;font:600 14px system-ui;padding-top:4px}
+#v-calc .crow .nmI{grid-column:2/-1}
+#v-calc .crow>label:not(.nmI){grid-column:2}
+#v-calc .crow.k>div:not(.lt):not(.res){grid-column:3;grid-row:2}
+#v-calc .crow .perI{grid-column:2/-1!important}
+#v-calc .crow:not(.k)>label:last-of-type{grid-column:3;grid-row:2}
+#v-calc .crow .res{grid-column:2/-1;display:block;text-align:right;padding:2px 0;font-size:13px}
+#v-calc .res .bar{display:none}#v-calc .res small{margin-left:8px;font-size:11px}
+#v-calc .crow.best{border-left:3px solid var(--g);padding-left:7px}
+#v-calc label{font-size:11px}#v-calc input,#v-calc select{width:100%;max-width:100%;min-width:0;min-height:34px;margin-top:2px}
+#v-calc .verdict{padding:10px 12px;margin:10px 0;border-radius:8px}
+#v-calc .verdict .big{font-size:16px}#v-calc .verdict p{font-size:12px;margin:3px 0 0}
+#v-calc .calc{gap:0}#v-calc .crow{box-shadow:none}#v-calc .nmI input{font-size:16px}
+#varSet .vrow{display:flex;gap:8px;align-items:end}#varSet .vrow label{flex:1}
+
 </style></head><body>
 <title>うちの日用品帳</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -394,6 +411,23 @@ details.subd>summary{min-height:34px;padding:5px 14px;font-size:14px}
 #bulkBar .addbar{margin-block:8px 4px}#bulkCount{font-size:12px}
 #listActions{margin:6px 0}#listActions .hint{font-size:11px}
 
+
+#v-calc .crow,#v-calc .crow.k{display:grid;grid-template-columns:22px repeat(2,minmax(0,1fr));gap:6px 8px;padding:10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;margin:0}
+#v-calc .crow .lt{grid-column:1;grid-row:1/4;font:600 14px system-ui;padding-top:4px}
+#v-calc .crow .nmI{grid-column:2/-1}
+#v-calc .crow>label:not(.nmI){grid-column:2}
+#v-calc .crow.k>div:not(.lt):not(.res){grid-column:3;grid-row:2}
+#v-calc .crow .perI{grid-column:2/-1!important}
+#v-calc .crow:not(.k)>label:last-of-type{grid-column:3;grid-row:2}
+#v-calc .crow .res{grid-column:2/-1;display:block;text-align:right;padding:2px 0;font-size:13px}
+#v-calc .res .bar{display:none}#v-calc .res small{margin-left:8px;font-size:11px}
+#v-calc .crow.best{border-left:3px solid var(--g);padding-left:7px}
+#v-calc label{font-size:11px}#v-calc input,#v-calc select{width:100%;max-width:100%;min-width:0;min-height:34px;margin-top:2px}
+#v-calc .verdict{padding:10px 12px;margin:10px 0;border-radius:8px}
+#v-calc .verdict .big{font-size:16px}#v-calc .verdict p{font-size:12px;margin:3px 0 0}
+#v-calc .calc{gap:0}#v-calc .crow{box-shadow:none}#v-calc .nmI input{font-size:16px}
+#varSet .vrow{display:flex;gap:8px;align-items:end}#varSet .vrow label{flex:1}
+
 </style>
 
 <script>try{var t=JSON.parse(localStorage.getItem('kurashi-theme')||'"auto"');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -468,7 +502,7 @@ details.subd>summary{min-height:34px;padding:5px 14px;font-size:14px}
       <div class="seg" role="group" aria-label="比べ方"><button type="button" id="cm-kind" aria-pressed="true">種類で比べる</button><button type="button" id="cm-simple" aria-pressed="false">かんたん</button></div>
       <button class="btn s" id="cClear">クリア</button>
     </div>
-    <div id="cKindBox" style="margin-top:12px"><label>何を比べる？<select id="cKind"></select></label><p class="hint" id="cKindHint" style="margin-top:6px"></p></div>
+    <div id="cKindBox" style="margin-top:12px"><label>何を比べる？<select id="cKind"></select></label><details class="list-options"><summary>量の見方</summary><p class="hint" id="cKindHint"></p></details></div>
     <div id="cSimpleBox" style="margin-top:12px"><label>量の単位
         <select id="cUnit">
           <option value="g">g（100gあたりで比較）</option>
@@ -574,10 +608,10 @@ details.subd>summary{min-height:34px;padding:5px 14px;font-size:14px}
     </div>
     <p class="hint">分からなければ目安のままで大丈夫です。開封を2回すると、実際にもった日数で直せます。</p>
   </fieldset>
-  <fieldset id="varSet"><legend>種類</legend>
-    <p class="hint">サイズ違いがあれば追加します。量は「基準の何倍か」（詰め替え2.3倍なら 2.3、12ロールなら 12）。</p>
+  <fieldset id="varSet"><legend>購入サイズ</legend>
+    <p class="hint">通常の何倍かで管理します。本体・詰め替えの区別は不要です。</p>
     <div id="vRows" style="display:grid;gap:6px"></div>
-    <button type="button" class="btn s" id="addVar" style="justify-self:start">＋ 種類を追加</button>
+    <button type="button" class="btn s" id="addVar" style="justify-self:start">＋ 容量を追加</button>
   </fieldset>
   <fieldset id="stockSet"><legend>今の在庫を直す</legend>
     <div id="curBox"></div>
@@ -593,7 +627,7 @@ details.subd>summary{min-height:34px;padding:5px 14px;font-size:14px}
 <!-- list entry sheet -->
 <dialog id="entDlg"><form method="dialog" id="entForm" novalidate>
   <h2 id="eTitle"></h2>
-  <label id="eVarL">種類<select id="eVar"></select></label>
+  <label id="eVarL">1つあたりの量<select id="eVar"></select></label>
   <label>お店<select id="eStore"></select></label>
   <label id="eNewL" hidden>新しいお店の名前<input id="eNew" placeholder="例：ドラッグストアA"></label>
   <label class="ck" id="eRemL"><input type="checkbox" id="eRem" checked>この商品はいつもこのお店で買う</label>
@@ -671,7 +705,7 @@ function norm(r){
 }
 const clone=o=>JSON.parse(JSON.stringify(o));
 const vOf=(it,vid)=>it.variants.find(v=>v.id===vid);
-const vName=(it,vid)=>vOf(it,vid)?.name||'（削除した種類）';
+const vName=(it,vid)=>{const v=vOf(it,vid);return v?num(v.amount)+it.unit+'分':'（未設定）'};
 
 /* ---------- calculations ---------- */
 function rateFromLog(it){
@@ -692,7 +726,7 @@ const ST={out:['切れています','r'],now:['買い時','r'],soon:['もうす�
 function itemByName(n){n=(n||'').trim();for(const [id,it] of S.items)if(it.name===n)return [id,it];return null}
 function entryItem(e){if(e.itemId&&S.items.get(e.itemId))return [e.itemId,S.items.get(e.itemId)];return itemByName(e.name)}
 function onList(id){for(const e of S.list.values())if(!e.done){const m=entryItem(e);if(m&&m[0]===id)return true}return false}
-function stockText(it){if(!it.stock.length)return '0';if(it.variants.length<2){const vn=it.variants[0]?.name;return vn&&vn!=='通常'?esc(vn)+'×'+it.stock.length:it.stock.length+'個'}const m=new Map();it.stock.forEach(p=>m.set(p.v,(m.get(p.v)||0)+1));return [...m].map(([v,n])=>esc(vName(it,v))+'×'+n).join('・')}
+function stockText(it){return num(it.stock.reduce((sum,p)=>sum+(+p.amount||0),0))+esc(it.unit)+'分'}
 function catOf(it){return it.cat||NOCAT}
 function catOrder(a,b){const ia=PLACES.indexOf(a),ib=PLACES.indexOf(b);if(a===NOCAT)return 1;if(b===NOCAT)return -1;return (ia<0?50:ia)-(ib<0?50:ib)||a.localeCompare(b,'ja')}
 function lastVar(it){const l=[...it.log].reverse().find(e=>e.type==='buy'&&vOf(it,e.v));return l?l.v:(it.cur&&vOf(it,it.cur.v)?it.cur.v:it.variants[0]?.id)}
@@ -728,9 +762,20 @@ function addStock(id,v,qty,store){
   const e={id:uid(),type:'buy',at:Date.now(),date:iso(today()),v:vv.id,qty,store:store||null,packIds:packs.map(p=>p.id)};
   addLog(it,e);put('items',id,it);return e.id;
 }
-function variantPick(id,title,attr){const it=S.items.get(id);pick(title,it.variants.map(v=>`<button type="button" class="btn" data-${attr}="${esc(id)}" data-v="${esc(v.id)}" style="width:100%;margin-bottom:8px">${esc(v.name)}${attr==='pickopen'?`（${it.stock.filter(p=>p.v===v.id).length}個）`:` <small style="color:var(--mute)">${num(v.amount)}${esc(it.unit)}分</small>`}</button>`).filter((_,i)=>attr!=='pickopen'||it.stock.some(p=>p.v===it.variants[i].id)).join(''))}
+function variantPick(id,title,attr){const it=S.items.get(id);pick(title,it.variants.map(v=>`<button type="button" class="btn" data-${attr}="${esc(id)}" data-v="${esc(v.id)}" style="width:100%;margin-bottom:8px">${esc(vName(it,v.id))}${attr==='pickopen'?`（${it.stock.filter(p=>p.v===v.id).length}個）`:` <small style="color:var(--mute)">${num(v.amount)}${esc(it.unit)}分</small>`}</button>`).filter((_,i)=>attr!=='pickopen'||it.stock.some(p=>p.v===it.variants[i].id)).join(''))}
 function openClick(id){const it=S.items.get(id);const vs=new Set(it.stock.map(p=>p.v));if(vs.size<=1)return doOpen(id);variantPick(id,'どれを開けましたか？','pickopen')}
-function plusClick(id){const it=S.items.get(id);if(it.variants.length<=1)return doPlus(id,it.variants[0]?.id);variantPick(id,'どれを追加しますか？','pickplus')}
+function plusClick(id){const it=S.items.get(id);
+  pick('買った量を追加',`<p class="hint">${esc(it.name)}・通常1${esc(it.unit)}＝約${num(it.days)}日分</p><div class="two"><label>1つの量（通常の何倍？）<input id="buyAmount" type="number" min="0.01" max="10000" step="any" value="1" inputmode="decimal"></label><label>買った数<input id="buyCount" type="number" min="1" max="999" step="1" value="1" inputmode="numeric"></label></div><p id="buySummary" role="status"></p><button type="button" class="btn p" id="buyAmountSave">追加</button>`);
+  const summary=()=>{const amount=+$('buyAmount').value,count=+$('buyCount').value;$('buySummary').textContent=amount>0&&count>0?`合計 ${num(amount*count)}${it.unit}分（約${num(amount*count*it.days)}日分）`:''};
+  $('buyAmount').oninput=$('buyCount').oninput=summary;summary();
+  $('buyAmountSave').onclick=()=>{const amount=+$('buyAmount').value,count=+$('buyCount').value;
+    if(!Number.isFinite(amount)||amount<=0||amount>10000||!Number.isInteger(count)||count<1||count>999)return toast('量と個数を確認してください');
+    if(readOnly)return toast('閲覧のみのため追加できません');
+    const current=clone(S.items.get(id));let variant=current.variants.find(v=>v.amount===amount);
+    if(!variant){variant={id:uid(),name:num(amount)+'倍',amount};current.variants.push(variant);put('items',id,current)}
+    const log=addStock(id,variant.id,count,null);$('pickDlg').close();if(log)toast(num(amount*count)+current.unit+'分を追加しました',{label:'元に戻す',fn:()=>undo(id,log)});
+  };
+}
 function doPlus(id,v){const lid=addStock(id,v,1,null);const it=S.items.get(id);if(lid)toast(`${it.name} のストックを1つ増やしました`,{label:'元に戻す',fn:()=>undo(id,lid)})}
 function undo(id,logId,silent){
   const it=clone(S.items.get(id)||{});if(!it.log)return false;
@@ -782,7 +827,7 @@ function rowHtml(id,it){
   const c=calc(it);const nm=`<div class="inm"><b>${esc(it.name)}</b><small>${c?`ストック ${stockText(it)}`:'もつ日数が未設定'}</small></div>`;
   const chip=c?`<span class="chip ${ST[c.st][1]}">${c.left<=0?'切れ':'残'+c.left+'日'}</span>`:'<span class="chip m">未設定</span>';
   const pct=c?Math.max(3,Math.min(100,c.left/Math.max(30,TH()*2)*100)):0;
-  return `<div class="irow ${c?ST[c.st][1]:''}">${nm}${chip}<button class="btn s p" data-open="${esc(id)}" ${it.stock.length?'':'disabled title="ストックがありません"'}>開封</button><button class="btn s" data-plus="${esc(id)}" aria-label="${esc(it.name)}のストックを1つ増やす">＋</button><button class="btn t" data-more="${esc(id)}" aria-label="${esc(it.name)}の履歴・編集">…</button>${c?`<div class="ibar"><i style="width:${pct}%"></i></div>`:''}</div>`;
+  return `<div class="irow ${c?ST[c.st][1]:''}">${nm}${chip}<button class="btn s p" data-open="${esc(id)}" ${it.stock.length?'':'disabled title="ストックがありません"'}>開封</button><button class="btn s" data-plus="${esc(id)}" aria-label="${esc(it.name)}の買った量を追加">＋</button><button class="btn t" data-more="${esc(id)}" aria-label="${esc(it.name)}の履歴・編集">…</button>${c?`<div class="ibar"><i style="width:${pct}%"></i></div>`:''}</div>`;
 }
 function badge(list){const cs=list.map(([,it])=>calc(it)).filter(Boolean);const a=cs.filter(c=>c.st==='now'||c.st==='out').length,b=cs.filter(c=>c.st==='soon').length;return `${a?`<span class="chip r">買い時 ${a}</span>`:''}${b?`<span class="chip a">もうすぐ ${b}</span>`:''}`}
 function renderGoods(){
@@ -872,7 +917,7 @@ function removeEntry(lid){const e=S.list.get(lid);if(!e)return;del('list',lid);
 let entId=null;
 function openEnt(lid){entId=lid;const e=S.list.get(lid);const inf=entInfo(e);$('eTitle').textContent=e.name;
   $('eVarL').hidden=!(inf.it&&inf.it.variants.length>1);
-  if(inf.it)$('eVar').innerHTML=inf.it.variants.map(v=>`<option value="${esc(v.id)}" ${v.id===inf.v?'selected':''}>${esc(v.name)}（${num(v.amount)}${esc(inf.it.unit)}分）</option>`).join('');
+  if(inf.it)$('eVar').innerHTML=inf.it.variants.map(v=>`<option value="${esc(v.id)}" ${v.id===inf.v?'selected':''}>${num(v.amount)}${esc(inf.it.unit)}分</option>`).join('');
   const names=[...S.stores.values()].sort((a,b)=>(a.at||0)-(b.at||0)).map(s=>s.name);
   $('eStore').innerHTML=`<option value="">未定</option>`+names.map(n=>`<option ${n===inf.store?'selected':''}>${esc(n)}</option>`).join('')+'<option value="__new">＋ 新しいお店…</option>';
   $('eNew').value='';$('eNewL').hidden=true;$('eRemL').hidden=!inf.it;$('eRem').checked=true;$('entDlg').showModal()}
@@ -946,8 +991,8 @@ function lvlHtml(sel){return LVLS.map(([v,l])=>`<option value="${v}" ${sel!=null
 function nearestLvl(f){let b=LVLS[0][0];LVLS.forEach(([v])=>{if(v>0&&Math.abs(v-f)<Math.abs(b-f))b=v});return b}
 function atFor(frac,amount,days){return iso(new Date(+today()-Math.round((1-frac)*amount*(days||0))*DAY))}
 function vRow(v={}){const d=document.createElement('div');d.className='vrow';d.dataset.id=v.id||uid();
-  d.innerHTML=`<label>種類の名前<input class="vn" value="${esc(v.name||'')}" placeholder="例：詰め替え 2.3倍"></label><label>量（倍）<input class="va" type="number" min="0" step="0.1" value="${esc(v.amount??1)}"></label><button type="button" class="btn s x t" aria-label="この種類を削除">✕</button>`;
-  d.querySelector('button').onclick=()=>{if($('vRows').children.length>1)d.remove();else toast('種類は1つ以上必要です')};$('vRows').append(d)}
+  d.innerHTML=`<input type="hidden" class="vn" value="${esc(v.name||'')}"><label>通常の何倍？<input class="va" type="number" min="0" step="0.1" value="${esc(v.amount??1)}"></label><button type="button" class="btn s x t" aria-label="この種類を削除">✕</button>`;
+  d.querySelector('button').onclick=()=>{if($('vRows').children.length>1)d.remove();else toast('容量は1つ以上必要です')};$('vRows').append(d)}
 function useDays(){const c=+$('uContent').value,p=+$('uPer').value,t=+$('uTimes').value,s=+$('uSpan').value||1;return c>0&&p>0&&t>0?Math.round(c/(p*t/s)*10)/10:0}
 function curDays(){return dmode==='use'?useDays():Math.max(0,+$('fDays').value||0)}
 function syncEd(){const u=$('fUnit').value.trim()||'個',cu=$('uUnit').value.trim();
@@ -1089,9 +1134,9 @@ function updCalc(){const kind=C.mode==='kind',K=KINDS[C.kind]||KINDS.tissue;
   const vals=rows.map((r,i)=>+r.p>0&&tots[i]>0?(+r.p/tots[i])*m:null);const ok=vals.filter(v=>v!=null);const min=ok.length?Math.min(...ok):null,max=ok.length?Math.max(...ok):null;
   const pc=x=>x<1?x.toFixed(1):Math.round(x);
   rows.forEach((r,i)=>{const v=vals[i],el=$('res'+i),row=$('cr'+i);if(!el)return;row.classList.toggle('best',v!=null&&ok.length>1&&v===min);
-    el.innerHTML=v==null?'<span class="hint">値段と量を入れてください</span>':`<div class="bar ${v===min?'':'a'}"><i style="width:${Math.max(4,v/max*100)}%"></i></div><b>${esc(lbl)}あたり ${yen(v)}${ok.length>1&&v>min?` <small style="color:var(--r)">+${pc((v/min-1)*100)}%</small>`:''}</b>${kind?`<small class="hint" style="grid-column:1/-1">合計 ${num(tots[i])}${esc(K.u)}</small>`:''}`});
+    el.innerHTML=v==null?'<span class="hint">—</span>':`<div class="bar ${v===min?'':'a'}"><i style="width:${Math.max(4,v/max*100)}%"></i></div><b>${esc(lbl)}あたり ${yen(v)}${ok.length>1&&v>min?` <small style="color:var(--r)">+${pc((v/min-1)*100)}%</small>`:''}</b>${kind?`<small class="hint" style="grid-column:1/-1">合計 ${num(tots[i])}${esc(K.u)}</small>`:''}`});
   document.querySelectorAll('.cu').forEach(s=>s.textContent=C.unit);
-  if(ok.length<2){$('cVerdict').innerHTML=`<div class="big">2つ以上入れると比べられます</div><p>${esc(lbl)}あたりの値段で比べます。</p>`;return}
+  if(ok.length<2){$('cVerdict').innerHTML=`<div class="big">2品の価格と量を入力</div><p>${esc(lbl)}あたりの値段で比べます。</p>`;return}
   const bi=vals.indexOf(min),bn=rows[bi].n||'ABC'[bi];const second=Math.min(...ok.filter((v,j)=>vals.indexOf(v)!==bi));
   $('cVerdict').innerHTML=min===max?`<div class="big">どれも同じ単価です</div><p>${esc(lbl)}あたり ${esc(yen(min))}</p>`:`<div class="big">${esc(bn)} がお得</div><p>${esc(lbl)}あたり ${esc(yen(min))}。次に安いものより ${esc(yen(second-min))}（${pc((1-min/second)*100)}%）安い</p>`}
 $('calc').addEventListener('input',ev=>{const t=ev.target;if(!t.dataset.c||t.tagName==='SELECT')return;(C.mode==='kind'?C.krows:C.srows)[+t.dataset.c][t.dataset.k]=t.value;saveC();updCalc()});
