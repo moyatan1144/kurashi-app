@@ -661,7 +661,7 @@ h2,h3,legend,summary{text-align:left}
   <div class="row sb"><h2 id="voiceTitle">音声・まとめて入力</h2><button type="button" class="btn" id="voiceClose">閉じる</button></div>
   <p class="hint">例：洗剤2個、牛乳1本、卵1パック。品目の間は「、」か改行で区切れます。確認してから追加します。</p>
   <button type="button" class="btn" id="voiceMic">🎤 話す</button>
-  <p id="voiceStatus" class="hint" role="status" aria-live="polite"></p>
+  <p id="voiceStatus" class="hint" role="status" aria-live="polite"></p><ul id="voiceLive" class="hint" aria-label="聞き取った候補"></ul>
   <label>話した内容（文字入力・修正もできます）<textarea style="width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border-radius:10px;background:var(--bg);color:var(--ink)" id="voiceText" rows="3" maxlength="2000" placeholder="洗剤2個、牛乳1本、卵1パック"></textarea></label>
   <button type="button" class="btn" id="voiceParse">内容を確認する</button>
   <p class="hint">数量は購入する個数です。登録済み商品の種類・1回に買う量に従って在庫に反映されます。リスト済みの商品は追加しません。</p>
@@ -1219,8 +1219,13 @@ function addByName(n,silent,qty=1,unit=''){n=canonName(n.trim());if(!n)return;co
 /* ---------- voice shopping: recognition never writes until confirmed ---------- */
 function parseShoppingSpeech(text){
   const digits={'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
-  return text.normalize('NFKC').replace(/(ひとつ|ふたつ|みっつ)/g,x=>({'ひとつ':'1個','ふたつ':'2個','みっつ':'3個'}[x]))
+  const names=[...new Set([...PRESETS.flatMap(p=>[p.n,...(p.alias||[])]),...[...S.items.values()].map(i=>i.name)])].sort((a,b)=>b.length-a.length);
+  const escaped=names.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+  let input=text.normalize('NFKC');
+  if(escaped)input=input.replace(new RegExp('(?:と|あと|それから|そして|\\s+)(?=(?:'+escaped+'))','g'),'、');
+  return input.replace(/(ひとつ|ふたつ|みっつ)/g,x=>({'ひとつ':'1個','ふたつ':'2個','みっつ':'3個'}[x]))
     .split(/[、,，\n。]+|(?<=[個本袋箱枚玉束缶つクル0-9])と|\s+(?:と|あと|それから)\s*/).map(x=>x.trim()).filter(Boolean).map(part=>{
+      part=part.replace(/^(?:えーと|えっと|あとは|あと|それから)\s*/,'').replace(/(?:が|は)(?=[0-9一二三四五六七八九十])/,'').replace(/(?:あります|ある|です|が残っている|が残ってる)$/,'').trim();
       part=part.replace(/(?:を)?(?:買って|買う|追加して|追加)(?:ください|下さい)?[。！!]*$/,'').trim();
       const m=part.match(/^(.*?)\s*(?:を\s*)?([0-9]+(?:\.[0-9]+)?|[一二三四五六七八九十]+)\s*(パック|セット|ロール|個|本|袋|箱|枚|玉|束|缶|kg|g|ml|mL|L|つ)?$/);
       if(!m)return {name:part,qty:1,unit:''};
@@ -1228,9 +1233,9 @@ function parseShoppingSpeech(text){
       return {name:m[1].replace(/を$/,'').trim(),qty:q,unit:m[3]==='つ'?'個':m[3]||''};
     }).filter(x=>x.name);
 }
-let voiceRecognition=null,voiceBusy=false;
+let voiceRecognition=null,voiceBusy=false,voiceKeep=false,voiceDeadline=0,voiceTimer=null,voiceRestart=null;
 const SpeechAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
-function stopVoice(){const r=voiceRecognition;voiceRecognition=null;if(r){r.onend=r.onresult=r.onerror=null;try{r.abort()}catch(e){}}voiceBusy=false;voiceControls()}
+function stopVoice(){voiceKeep=false;clearTimeout(voiceTimer);clearTimeout(voiceRestart);const r=voiceRecognition;voiceRecognition=null;if(r){r.onend=r.onresult=r.onerror=null;try{r.abort()}catch(e){}}voiceBusy=false;voiceControls()}
 function voiceControls(){
   $('voiceMic').textContent=voiceBusy?'■ 話し終わる':'🎤 話す';
   $('voiceText').disabled=voiceBusy;$('voiceParse').disabled=voiceBusy;
@@ -1243,18 +1248,34 @@ $('voiceClose').onclick=()=>{$('voiceDlg').close();stopVoice()};
 $('voiceDlg').addEventListener('close',stopVoice);$('voiceDlg').addEventListener('cancel',stopVoice);
 $('voiceText').oninput=invalidateVoice;
 $('voiceMic').onclick=()=>{
-  if(voiceBusy){voiceRecognition?.stop();return}
+  if(voiceBusy){voiceKeep=false;clearTimeout(voiceTimer);clearTimeout(voiceRestart);if(voiceRecognition)voiceRecognition.stop();else finishVoice();return}
   if(!SpeechAPI)return;
-  invalidateVoice();const prefix=$('voiceText').value.trim();let finalText='';
-  const r=new SpeechAPI();voiceRecognition=r;r.lang='ja-JP';r.interimResults=true;r.continuous=false;
-  voiceBusy=true;voiceControls();$('voiceStatus').textContent='聞き取り中… 品目と数量を話してください。';
-  r.onresult=e=>{if(voiceRecognition!==r)return;let interim='';
-    for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)finalText+=e.results[i][0].transcript;else interim+=e.results[i][0].transcript}
-    $('voiceText').value=[prefix,finalText+interim].filter(Boolean).join('、');};
-  r.onerror=e=>{if(voiceRecognition!==r)return;$('voiceStatus').textContent=({'not-allowed':'マイクが許可されていません。ブラウザの設定で許可するか、文字で入力してください。','audio-capture':'マイクが見つかりません。文字で入力してください。','no-speech':'音声を聞き取れませんでした。もう一度話すか、文字で入力してください。','network':'音声認識に接続できません。通信を確認するか、文字で入力してください。'})[e.error]||'音声入力を終了しました。文字で入力・修正できます。';stopVoice()};
-  r.onend=()=>{if(voiceRecognition!==r)return;voiceRecognition=null;voiceBusy=false;voiceControls();$('voiceStatus').textContent='聞き取りを終了しました。内容を確認してください。'};
-  try{r.start()}catch(e){stopVoice();$('voiceStatus').textContent='音声入力を開始できませんでした。文字で入力してください。'}
+  invalidateVoice();voiceKeep=true;voiceBusy=true;voiceDeadline=Date.now()+180000;
+  $('voiceLive').replaceChildren();voiceControls();
+  voiceTimer=setTimeout(()=>{voiceKeep=false;clearTimeout(voiceRestart);if(voiceRecognition)voiceRecognition.stop();else finishVoice()},180000);
+  startVoiceSegment();
 };
+function finishVoice(){stopVoice();$('voiceParse').click();$('voiceStatus').textContent='聞き取り終了。候補を確認・修正してください。'}
+function startVoiceSegment(){
+  if(!voiceKeep||!$('voiceDlg').open||Date.now()>=voiceDeadline){finishVoice();return}
+  const prefix=$('voiceText').value.trim();
+  const r=new SpeechAPI();voiceRecognition=r;r.lang='ja-JP';r.interimResults=true;r.continuous=true;
+  $('voiceStatus').textContent='聞き取り中（最長3分）。見ながらゆっくり話し、終わったら「話し終わる」を押してください。';
+  r.onresult=e=>{if(voiceRecognition!==r)return;const finals=[],interims=[];
+    for(let i=0;i<e.results.length;i++)(e.results[i].isFinal?finals:interims).push(e.results[i][0].transcript);
+    const confirmed=[prefix,...finals].filter(Boolean).join('、');
+    $('voiceText').value=confirmed;
+    const preview=parseShoppingSpeech([confirmed,...interims].join('、')).slice(0,50);
+    $('voiceLive').innerHTML=preview.map(x=>`<li>${esc(canonName(x.name))} × ${esc(x.qty)}${esc(x.unit)}</li>`).join('');
+  };
+  r.onerror=e=>{if(voiceRecognition!==r)return;if(e.error==='no-speech'&&voiceKeep)return;
+    const message=({'not-allowed':'マイクが許可されていません。文字で入力できます。','audio-capture':'マイクが見つかりません。','network':'音声認識に接続できません。通信を確認してください。'})[e.error]||'音声入力を終了しました。';
+    finishVoice();$('voiceStatus').textContent=message+' 聞き取り済みの候補は確認できます。';};
+  r.onend=()=>{if(voiceRecognition!==r)return;voiceRecognition=null;
+    if(voiceKeep&&Date.now()<voiceDeadline)voiceRestart=setTimeout(startVoiceSegment,350);else finishVoice();};
+  try{r.start()}catch(e){finishVoice();$('voiceStatus').textContent='音声入力を開始できませんでした。候補や文字入力を確認してください。'}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&voiceBusy)finishVoice()});
 $('voiceParse').onclick=()=>{
   const rows=parseShoppingSpeech($('voiceText').value);
   if(rows.length>50){invalidateVoice();$('voiceResult').textContent='一度に追加できるのは50品目までです。分けて入力してください。';return}
