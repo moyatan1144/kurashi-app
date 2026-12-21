@@ -3,7 +3,7 @@
 // 必要なもの：リポジトリのシークレット FIREBASE_SERVICE_ACCOUNT（サービスアカウントの JSON）
 import admin from 'firebase-admin';
 
-const APP_URL = 'https://moyatan1144.github.io/kurashi-app/';
+const APP_URL = 'https://kurashi-kanri1203.web.app/';
 const DAY = 864e5;
 const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || '{}');
 if (!sa.project_id) { console.log('FIREBASE_SERVICE_ACCOUNT が設定されていないので何もしません'); process.exit(0); }
