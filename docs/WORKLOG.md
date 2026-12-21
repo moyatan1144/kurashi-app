@@ -74,10 +74,12 @@
 
 ## バージョン
 
-### v16（2026-12-21）公開URLを Firebase Hosting に切り替え（作業中）
+### v16（2026-12-21）公開URLを Firebase Hosting に切り替え
 - 理由：GitHub Pages の URL（moyatan1144.github.io/kurashi-app/）には GitHub のユーザー名が出るため。新しい URL は https://kurashi-kanri1203.web.app （無料、Google ログインの承認済みドメインに最初から入っている）。
 - `firebase.json`・`.firebaserc` を追加し、GitHub の main に上げるたびに GitHub Actions（`.github/workflows/deploy-hosting.yml`）で Firebase Hosting に自動で公開する。鍵は通知と同じ `FIREBASE_SERVICE_ACCOUNT` を使う。
 - 通知をタップしたときに開く URL も新しい URL に変更。
+- 最初の自動公開で Hosting の準備も自動で済み、Firebase の画面での操作は不要だった。公開された index.html がリポジトリと一致し、docs/ や firebase.json は公開されないことを確認。
+- 古い URL（moyatan1144.github.io）を開くと、新しい URL へ自動で移動する（招待リンクの ?invite= と #タブ も引き継ぐ）。
 - 注意：URL（ドメイン）が変わると、端末に保存されているもの（ログイン状態、表示の明るさ、ホーム画面のアイコン、通知の受け取り設定）は引き継がれない。データ（日用品・食材・買い物リストなど）は同じなのでそのまま。
 
 ### v15（2026-12-06）ライト・ダークの切り替え
