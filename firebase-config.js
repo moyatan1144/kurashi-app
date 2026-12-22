@@ -4,7 +4,7 @@
 // ページ（window）とサービスワーカーの両方で読むので self に入れています。
 self.FIREBASE_CONFIG = {
   apiKey: "AIzaSyD2NJ2cgK9aK5CVM2mQ3aSIRXaJQPxcbWw",
-  authDomain: "kurashi-kanri1203.firebaseapp.com",
+  authDomain: "kurashi-kanri1203.web.app",
   projectId: "kurashi-kanri1203",
   storageBucket: "kurashi-kanri1203.firebasestorage.app",
   messagingSenderId: "26978725831",

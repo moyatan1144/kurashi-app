@@ -80,6 +80,7 @@
 - 通知をタップしたときに開く URL も新しい URL に変更。
 - 最初の自動公開で Hosting の準備も自動で済み、Firebase の画面での操作は不要だった。公開された index.html がリポジトリと一致し、docs/ や firebase.json は公開されないことを確認。
 - 古い URL（moyatan1144.github.io）を開くと、新しい URL へ自動で移動する（招待リンクの ?invite= と #タブ も引き継ぐ）。
+- 2026-12-22：スマホ（アプリ内ブラウザ）で Google ログインが「missing initial state」で失敗。原因はアプリの URL（web.app）とログイン処理の authDomain（firebaseapp.com）が別ドメインで、ブラウザがログイン途中の情報を受け渡せないこと。ユーザーが Google Cloud の OAuth クライアントに https://kurashi-kanri1203.web.app（JavaScript 生成元）と https://kurashi-kanri1203.web.app/__/auth/handler（リダイレクト URI）を登録し、`firebase-config.js` の authDomain を kurashi-kanri1203.web.app に変更（同じドメインでログイン処理する）。
 - 注意：URL（ドメイン）が変わると、端末に保存されているもの（ログイン状態、表示の明るさ、ホーム画面のアイコン、通知の受け取り設定）は引き継がれない。データ（日用品・食材・買い物リストなど）は同じなのでそのまま。
 
 ### v15（2026-12-06）ライト・ダークの切り替え
